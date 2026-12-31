@@ -5,7 +5,7 @@
 
 浏览器里的论文排版与投稿编辑器：所见即所得，可调用本机 LaTeX 环境编译 PDF，无需 Overleaf。
 
-[在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.0](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（B站）](https://www.bilibili.com/video/BV1MTju67EKT) · [版本记录](CHANGELOG.md)
+[在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.0](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（MP4）](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [版本记录](CHANGELOG.md)
 
 <p align="center">
   <img src="assets/demo-preview.gif" alt="LaTeX Paper Live Editor 界面演示" width="720">
