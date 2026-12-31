@@ -1,0 +1,18 @@
+# Default to LF line endings in repository, let Git handle text detection
+* text=auto eol=lf
+
+# Windows batch scripts must use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Explicit binary types (never normalize line endings)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff2 binary
+*.woff binary
+*.ttf binary

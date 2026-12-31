@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build artifacts (published via GitHub Release Assets)
+dist/
+
+# Test & local compile output
+test-results/
+.latex-compile-builds/
+coverage/
+
+# Tool caches & audit reports
+.impeccable/
+__pycache__/
+*.pyc
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# Environment / secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

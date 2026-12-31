@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LaTeX Paper Live</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css" />
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="vendor/katex/mhchem.min.js"></script>
+<style>
+  /* Apple DESIGN.md (VoltAgent/awesome-design-md) — Editor Adaptation */
+  :root {
+    --primary: #0066cc;
+    --primary-focus: #0071e3;
+    --primary-on-dark: #2997ff;
+    --ink: #1d1d1f;
+    --ink-muted-80: #333333;
+    --hairline: rgba(0, 0, 0, 0.08);
+    --canvas: #ffffff;
+    --parchment: #f5f5f7;
+    --pearl: #fafafc;
+    --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-serif: "Times New Roman", "Liberation Serif", "Nimbus Roman", "Songti SC", Georgia, serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --r-sm: 8px;
+    --r-md: 11px;
+    --r-lg: 18px;
+    --r-pill: 9999px;
+    --paper-only-shadow: rgba(0, 0, 0, 0.16) 0 4px 28px 0;
+    --editor-surface: var(--canvas);
+    --sidebar-surface: rgba(245, 245, 247, 0.86);
+    --text-primary: var(--ink);
+    --text-secondary: #57575c;
+    --control-tint: rgba(0, 0, 0, 0.05);
+    --error-red: #b3261e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: var(--font-text);
+    background: var(--parchment);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.47;
+    letter-spacing: -0.2px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(0, 102, 204, 0.18); }
+  button { font-family: var(--font-text); cursor: pointer; border: none; background: none; color: inherit; }
+  button:active { transform: scale(0.96); transition: transform 100ms ease-out; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [contenteditable="true"]:focus-visible, .eq-block:focus-visible {
+    outline: 2px solid var(--primary-focus); outline-offset: 2px;
+  }
+
+  /* 1. Global Nav */
+  .global-nav {
+    height: 44px; background: #000000; color: #ffffff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; position: relative; z-index: 50;
+  }
+  .gn-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; letter-spacing: -0.12px; color: #ffffff; }
+  .gn-brand svg { width: 15px; height: 15px; }
+  .gn-right { display: flex; align-items: center; gap: 10px; }
+  .gn-meta { font-size: 12px; color: rgba(255, 255, 255, 0.72); letter-spacing: -0.1px; }
+  .gn-circ {
+    width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #ffffff; background: rgba(255,255,255,0.14);
+  }
+  .gn-circ svg { width: 15px; height: 15px; }
+
+  /* 2. Frosted Sub Nav */
+  .sub-nav {
+    height: 52px;
+    background: rgba(245, 245, 247, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; position: relative; z-index: 40;
+  }
+  .sn-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.374px; line-height: 1.2; color: var(--text-primary); }
+  .sn-right { display: flex; align-items: center; gap: 18px; }
+  .sn-text-btn { font-size: 14px; color: var(--text-primary); padding: 6px 4px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; }
+  .sn-text-btn svg { width: 15px; height: 15px; }
+  .pill-primary {
+    background: var(--primary); color: #ffffff; border-radius: var(--r-pill);
+    font-size: 14px; font-weight: 400; line-height: 1.29; padding: 7px 20px; letter-spacing: -0.2px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill-outline {
+    background: transparent; color: var(--primary); border: 1px solid var(--primary); border-radius: var(--r-pill);
+    font-size: 13px; padding: 6px 16px; letter-spacing: -0.2px;
+  }
+
+  /* 3. Workspace */
+  .workspace { display: flex; height: calc(100vh - 96px); background: var(--parchment); }
+
+  /* Left outline pane */
+  .left-pane {
+    width: 236px; flex-shrink: 0; background: var(--sidebar-surface);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-right: 1px solid var(--hairline); display: flex; flex-direction: column; position: relative;
+  }
+  .lp-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 8px; }
+  .lp-group-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: -0.1px; }
+  .lp-add { font-size: 12px; color: var(--primary); padding: 3px 8px; border-radius: 6px; font-weight: 400; }
+  body.apple-dark .lp-add { color: var(--primary-on-dark); }
+  .sec-list { padding: 2px 10px; flex: 1; overflow-y: auto; }
+  .sec-row { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }
+  .sec-btn {
+    flex: 1; text-align: left; padding: 7px 10px; border-radius: var(--r-sm); font-size: 13px;
+    color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sec-btn.active { background: rgba(0, 0, 0, 0.075); font-weight: 600; }
+  .sec-del {
+    width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); opacity: 0; flex-shrink: 0;
+  }
+  .sec-del svg { width: 13px; height: 13px; }
+  .sec-row:hover .sec-del, .sec-row:focus-within .sec-del { opacity: 1; }
+  .sec-del:hover { background: rgba(0,0,0,0.07); }
+  .lp-footer { padding: 13px 18px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; }
+  .undo-bar {
+    display: none; margin: 0 10px 10px; padding: 9px 12px; background: var(--canvas);
+    border: 1px solid var(--hairline); border-radius: var(--r-md); font-size: 12px; color: var(--text-primary);
+    align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .undo-bar.show { display: flex; }
+  .undo-btn { color: var(--primary); font-weight: 600; font-size: 12px; flex-shrink: 0; }
+  body.apple-dark .undo-btn { color: var(--primary-on-dark); }
+
+  /* Middle editor */
+  .center-pane { flex: 1; min-width: 380px; max-width: 780px; background: var(--editor-surface); border-right: 1px solid var(--hairline); display: flex; flex-direction: column; }
+  .ed-header { padding: 14px 28px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .seg-control { display: inline-flex; padding: 2px; background: var(--control-tint); border-radius: var(--r-sm); }
+  .seg-btn { font-size: 13px; padding: 5px 14px; border-radius: 6px; color: var(--text-primary); font-weight: 400; }
+  .seg-btn.active { background: var(--editor-surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--hairline); }
+  body.apple-dark .seg-btn.active { background: #3a3a3e; box-shadow: none; color: #ffffff; }
+
+  /* Quiet typographic toolbar (no pill outlines) */
+  .ed-tools {
+    display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
+    padding: 0 24px 10px; margin: 0 4px; border-bottom: 1px solid var(--hairline);
+  }
+  .tool-btn {
+    min-width: 32px; height: 32px; padding: 0 8px; border-radius: 6px; font-size: 13px;
+    color: var(--text-primary); display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    font-weight: 400;
+  }
+  .tool-btn svg { width: 16px; height: 16px; stroke-width: 1.7; }
+  .tool-btn:hover { background: var(--control-tint); }
+  .tool-btn.on { background: rgba(0, 102, 204, 0.1); color: var(--primary); font-weight: 600; }
+  body.apple-dark .tool-btn.on { background: rgba(41, 151, 255, 0.16); color: var(--primary-on-dark); }
+  .tool-btn .b-serif { font-family: Georgia, serif; font-weight: 700; font-size: 14px; }
+  .tool-btn .fx { font-family: Georgia, serif; font-style: italic; font-size: 15px; }
+  .tool-sep { width: 1px; height: 18px; background: var(--hairline); margin: 0 6px; flex-shrink: 0; }
+
+  .ed-title-inp {
+    margin: 18px 32px 6px; font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.28px;
+    line-height: 1.2; color: var(--text-primary); border: none; background: transparent; width: calc(100% - 64px); outline: none;
+  }
+  .rich-editor {
+    flex: 1; overflow-y: auto; padding: 8px 32px 60px; font-size: 16.5px; line-height: 1.6; letter-spacing: -0.18px;
+    color: var(--text-primary); outline: none; font-family: var(--font-text); max-width: 72ch;
+  }
+  .rich-editor p { margin: 0 0 14px; text-wrap: pretty; }
+  .rich-editor ul, .rich-editor ol { padding-left: 24px; margin: 0 0 16px; }
+  .rich-editor li { margin: 4px 0; text-wrap: pretty; }
+  .rich-editor strong { font-weight: 600; }
+  .src-editor {
+    display: none; flex: 1; resize: none; border: none; outline: none; margin: 12px 32px 60px;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.7; background: transparent; color: var(--text-primary);
+  }
+
+  /* Block equation in editor: clean equation + right number, no explainer caption */
+  .eq-block {
+    margin: 20px 0 24px; padding: 18px 16px; border-radius: var(--r-md);
+    background: transparent; text-align: center; position: relative; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; min-height: 64px;
+    border: 1px solid transparent; transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .eq-block:hover, .eq-block:focus-visible { background: var(--control-tint); border-color: var(--hairline); }
+  .eq-block .eq-render { flex: 1; text-align: center; }
+  .eq-idx { font-size: 13px; color: var(--text-secondary); margin-left: 12px; min-width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Figure in editor: hairline frame, white surface */
+  .fig-block { margin: 18px 0 22px; padding: 18px 20px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--hairline); }
+  .fig-svg-wrap { display: flex; align-items: center; justify-content: center; padding: 4px 0 6px; }
+  .fig-svg-wrap svg { max-width: 100%; height: auto; }
+  .fig-caption { text-align: center; font-size: 13px; color: var(--text-secondary); margin-top: 6px; text-wrap: pretty; }
+  .fig-caption strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Inline math: no chip background */
+  .m-chip { display: inline-block; padding: 0 1px; border-radius: 4px; background: transparent; cursor: pointer; }
+  .m-chip:hover { background: var(--control-tint); }
+
+  /* Three-line table */
+  .tbl-3line { width: 100%; border-collapse: collapse; margin: 18px 0 20px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .tbl-3line thead tr { border-top: 1.5px solid currentColor; border-bottom: 0.8px solid currentColor; }
+  .tbl-3line tbody tr:last-child { border-bottom: 1.5px solid currentColor; }
+  .tbl-3line th, .tbl-3line td { padding: 7px 10px; text-align: center; font-weight: 400; }
+  .tbl-3line th { font-weight: 600; }
+
+  /* Right preview pane */
+  .right-pane { flex: 1.15; min-width: 360px; background: var(--parchment); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .rp-float-bar {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 14px;
+    background: rgba(245, 245, 247, 0.82); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid var(--hairline); border-radius: var(--r-pill); font-size: 12.5px; color: #1d1d1f; white-space: nowrap;
+  }
+  .rp-float-bar .pg-ind { color: #333333; margin-right: 6px; }
+  .rp-mini-btn { width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.055); color: #1d1d1f; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  #zoom-label { min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; color: #1d1d1f; }
+
+  .paper-scroll { flex: 1; overflow: auto; padding: 68px 32px 70px; display: flex; justify-content: center; align-items: flex-start; }
+  .paper {
+    width: 620px; min-height: 848px; background: #ffffff; color: #1d1d1f;
+    border-radius: 3px; box-shadow: var(--paper-only-shadow);
+    padding: 56px 56px 64px; font-family: var(--font-serif); font-size: 14px; line-height: 1.62;
+  }
+  .paper h1 { font-size: 20px; font-weight: 700; text-align: center; line-height: 1.3; margin-bottom: 10px; text-wrap: balance; font-family: var(--font-serif); }
+  .paper .authors { text-align: center; font-size: 13px; margin-bottom: 20px; color: #222222; }
+  .paper .abs-title { font-weight: 700; font-size: 12.5px; letter-spacing: 0.03em; margin-bottom: 5px; }
+  .paper .abstract-txt { font-size: 12.5px; line-height: 1.58; text-align: justify; margin-bottom: 12px; text-wrap: pretty; }
+  .paper .hr { border: none; border-top: 0.7px solid #d0d0d0; margin: 14px 0 16px; }
+  .paper h2 { font-size: 15px; font-weight: 700; margin: 14px 0 7px; font-family: var(--font-serif); }
+  .paper p { margin: 0 0 9px; text-align: justify; text-wrap: pretty; }
+  .paper ul, .paper ol { padding-left: 22px; margin: 4px 0 10px; }
+  .paper li { margin: 2px 0; text-wrap: pretty; }
+  .paper .eq-preview { display: flex; align-items: center; justify-content: center; margin: 14px 0; position: relative; padding: 0 34px; }
+  .paper .eq-preview .eq-render { flex: 1; text-align: center; }
+  .paper .eq-num { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 13px; }
+  .paper .fig-block { background: transparent !important; border: 0 !important; padding: 0 !important; margin: 12px 0 14px !important; border-radius: 0 !important; }
+  .paper .fig-caption, body.apple-dark .paper .fig-caption { color: #1d1d1f !important; font-family: var(--font-serif); font-size: 12.5px; margin-top: 8px; }
+  .paper .fig-caption strong { color: #1d1d1f; font-weight: 700; }
+  .paper .m-chip { background: transparent !important; color: #1d1d1f !important; padding: 0 !important; cursor: default; }
+  .paper .tbl-3line { margin: 12px 0 14px; font-family: var(--font-serif); font-size: 12.5px; color: #1d1d1f; }
+
+  /* Modal sheet */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 540px; max-width: 92vw; background: var(--pearl); color: var(--ink); border-radius: var(--r-lg);
+    padding: 26px 28px 24px; box-shadow: rgba(0,0,0,0.2) 0 18px 48px 0;
+  }
+  body.apple-dark .sheet { background: #2a2a2c; color: #ffffff; }
+  .sheet h3 { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.374px; margin-bottom: 4px; }
+  .sheet .sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+  .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .preset-chip {
+    background: var(--canvas); color: var(--ink); font-size: 13px; padding: 6px 13px;
+    border-radius: var(--r-pill); border: 1px solid rgba(0,0,0,0.12); line-height: 1.2;
+  }
+  .preset-chip.sel { border: 1.5px solid #0066cc; color: #0066cc; font-weight: 600; }
+  body.apple-dark .preset-chip { background: #1d1d1f; color: #ffffff; border-color: rgba(255,255,255,0.18); }
+  body.apple-dark .preset-chip.sel { border-color: #2997ff; color: #2997ff; }
+  .sheet-input {
+    width: 100%; height: 44px; border-radius: var(--r-pill); border: 1px solid rgba(0,0,0,0.14);
+    background: var(--canvas); color: var(--ink); padding: 0 18px; font-size: 14px; font-family: var(--mono); outline: none;
+  }
+  body.apple-dark .sheet-input { background: #1d1d1f; color: #fff; border-color: rgba(255,255,255,0.16); }
+  .sheet-pv { margin-top: 14px; min-height: 80px; border-radius: var(--r-md); background: var(--parchment); color: #1d1d1f; display: flex; align-items: center; justify-content: center; padding: 14px; overflow-x: auto; }
+  .pv-hint { font-size: 12.5px; color: #57575c; font-family: var(--font-text); }
+  body.apple-dark .sheet-pv { background: #1f1f21; color: #fff; }
+  .sheet-err { display: none; margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--error-red); }
+  .sheet-err.show { display: block; }
+  body.apple-dark .sheet-err { color: #ff8a80; }
+  .sheet-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+  /* Dark tile theme */
+  body.apple-dark {
+    --editor-surface: #1d1d1f;
+    --sidebar-surface: rgba(39, 39, 41, 0.86);
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --control-tint: rgba(255, 255, 255, 0.09);
+    --hairline: rgba(255, 255, 255, 0.11);
+    background: #272729; color: #ffffff;
+  }
+  body.apple-dark .workspace, body.apple-dark .right-pane { background: #272729; }
+  body.apple-dark .sub-nav { background: rgba(39, 39, 41, 0.8); }
+  body.apple-dark .sec-btn.active { background: rgba(255, 255, 255, 0.12); }
+  body.apple-dark .sec-del:hover { background: rgba(255,255,255,0.12); }
+  body.apple-dark .undo-bar { background: #2a2a2c; }
+  body.apple-dark .rich-editor .fig-block { border-color: rgba(255,255,255,0.12); }
+  .fig-block svg .fig-lbl { fill: #1d1d1f; }
+  body.apple-dark .rich-editor .fig-block svg .fig-lbl { fill: #e8e8ed; }
+
+  /* Focus mode */
+  body.focus-mode .left-pane, body.focus-mode .right-pane { display: none; }
+  body.focus-mode .center-pane { max-width: none; }
+
+  @media (max-width: 1068px) {
+    .left-pane { width: 200px; }
+    .gn-meta { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="global-nav">
+  <div class="gn-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    LaTeX Paper Live
+  </div>
+  <div class="gn-right">
+    <button class="gn-circ" id="theme-toggle" type="button" title="切换浅色 / 深色外观" aria-label="切换浅色或深色主题">
+      <svg id="theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="sub-nav">
+  <div class="sn-title">论文写作</div>
+  <div class="sn-right">
+    <button type="button" class="sn-text-btn" id="btn-focus" aria-pressed="false" title="隐藏侧栏与预览，专注当前章节">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      <span id="focus-label">专注写作</span>
+    </button>
+    <button type="button" class="pill-primary" id="btn-export">导出 PDF</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <aside class="left-pane" aria-label="章节大纲">
+    <div class="lp-header">
+      <span class="lp-group-label">章节大纲</span>
+      <button type="button" class="lp-add" id="btn-add-sec">＋ 新建</button>
+    </div>
+    <div class="sec-list" id="sec-list"></div>
+    <div class="undo-bar" id="undo-bar" role="status">
+      <span id="undo-text">已删除章节</span>
+      <button type="button" class="undo-btn" id="btn-undo">撤销</button>
+    </div>
+    <div class="lp-footer"><span>已保存</span><span id="foot-words">0 词</span></div>
+  </aside>
+
+  <section class="center-pane" aria-label="正文编辑器">
+    <div class="ed-header">
+      <div class="seg-control" role="group" aria-label="编辑模式">
+        <button class="seg-btn active" id="seg-wysiwyg" type="button" aria-pressed="true">图文模式</button>
+        <button class="seg-btn" id="seg-source" type="button" aria-pressed="false">LaTeX 源码</button>
+      </div>
+    </div>
+    <div class="ed-tools" role="toolbar" aria-label="格式工具">
+      <button class="tool-btn" type="button" data-cmd="bold" title="加粗 (Ctrl+B)" aria-label="加粗"><span class="b-serif">B</span></button>
+      <button class="tool-btn" type="button" data-cmd="italic" title="斜体 (Ctrl+I)" aria-label="斜体"><i style="font-family:Georgia,serif;font-size:15px">I</i></button>
+      <button class="tool-btn" type="button" data-cmd="underline" title="下划线 (Ctrl+U)" aria-label="下划线"><u style="font-family:Georgia,serif;font-size:14px">U</u></button>
+      <span class="tool-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="insert-ul" title="项目符号列表" aria-label="项目符号列表">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="insert-ol" title="编号列表" aria-label="编号列表">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><path d="M4 5h2v3M4 8h2" stroke-width="1.4"/></svg>
+      </button>
+      <span class="tool-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-open-formula="1" title="插入独立公式"><span class="fx">fx</span>公式</button>
+      <span class="tool-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="cite" title="在光标处插入文献引用 [1]">引用</button>
+      <button class="tool-btn" type="button" data-action="ref" title="在光标处插入交叉引用 Fig. 1">交叉引用</button>
+      <button class="tool-btn" type="button" data-action="insert-table" title="插入可编辑三线表">三线表</button>
+    </div>
+    <input class="ed-title-inp" id="ed-title" value="1. Introduction" aria-label="章节标题" />
+    <div class="rich-editor" id="rich-editor" contenteditable="true" spellcheck="false" aria-label="章节正文"></div>
+    <textarea class="src-editor" id="src-editor" spellcheck="false" aria-label="LaTeX 源码"></textarea>
+  </section>
+
+  <section class="right-pane" aria-label="论文预览">
+    <div class="rp-float-bar">
+      <span class="pg-ind">实时预览</span>
+      <button class="rp-mini-btn" id="zoom-out" type="button" title="缩小预览" aria-label="缩小预览">−</button>
+      <span id="zoom-label">100%</span>
+      <button class="rp-mini-btn" id="zoom-in" type="button" title="放大预览" aria-label="放大预览">＋</button>
+    </div>
+    <div class="paper-scroll">
+      <article class="paper" id="paper" aria-label="论文实时预览"></article>
+    </div>
+  </section>
+</div>
+
+<div class="sheet-backdrop" id="formula-backdrop" role="dialog" aria-modal="true" aria-labelledby="formula-title">
+  <div class="sheet">
+    <h3 id="formula-title">插入公式</h3>
+    <div class="sub">选择常用模板，或直接输入 LaTeX 公式代码</div>
+    <div class="preset-row" id="formula-presets">
+      <button type="button" class="preset-chip sel" data-preset="\frac{P_{\mathrm{max}}}{P_{\mathrm{in}}}">分式</button>
+      <button type="button" class="preset-chip" data-preset="\eta = \frac{P_{\mathrm{max}}}{P_{\mathrm{in}}}">转换效率 η</button>
+      <button type="button" class="preset-chip" data-preset="E_{g} = 1.55\,\mathrm{eV}">带隙 E_g</button>
+      <button type="button" class="preset-chip" data-preset="\sqrt{x^{2} + y^{2}}">根号</button>
+      <button type="button" class="preset-chip" data-preset="\sum_{i=1}^{n} x_{i}">求和</button>
+    </div>
+    <input class="sheet-input" id="formula-input" value="\frac{P_{\mathrm{max}}}{P_{\mathrm{in}}}" spellcheck="false" aria-label="LaTeX 公式内容" aria-describedby="formula-err" />
+    <div class="sheet-pv" id="formula-pv"></div>
+    <div class="sheet-err" id="formula-err" role="alert"></div>
+    <div class="sheet-foot">
+      <button type="button" class="pill-outline" id="formula-cancel">取消</button>
+      <button type="button" class="pill-primary" id="formula-ok">插入公式</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function texHtml(tex, display, strict) {
+    if (!window.katex) return '<code>' + tex.replace(/</g, '&lt;') + '</code>';
+    return katex.renderToString(tex, { displayMode: !!display, throwOnError: !!strict, strict: false });
+  }
+
+  const FIG_SVG = '<svg width="420" height="148" viewBox="0 0 420 148" role="img" aria-label="钙钛矿太阳能电池五层器件结构示意图">' +
+    '<rect x="32" y="32" width="240" height="14" fill="#6b7280"/>' +
+    '<rect x="32" y="46" width="240" height="16" fill="#b5c4b2"/>' +
+    '<rect x="32" y="62" width="240" height="28" fill="#e9b85c"/>' +
+    '<rect x="32" y="90" width="240" height="20" fill="#8db3e2"/>' +
+    '<rect x="32" y="110" width="240" height="24" fill="#c8ccd2"/>' +
+    '<g stroke="#8e8e93" stroke-width="0.8"><line x1="274" y1="39" x2="290" y2="39"/><line x1="274" y1="54" x2="290" y2="54"/><line x1="274" y1="76" x2="290" y2="76"/><line x1="274" y1="100" x2="290" y2="100"/><line x1="274" y1="122" x2="290" y2="122"/></g>' +
+    '<g class="fig-lbl" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">' +
+    '<text x="296" y="43">Au electrode</text><text x="296" y="58">HTL (Spiro-OMeTAD)</text>' +
+    '<text x="296" y="80">Perovskite</text><text x="296" y="104">ETL (SnO₂)</text><text x="296" y="126">Glass / ITO</text></g></svg>';
+
+  const INITIAL_SECTIONS = [
+    {
+      title: '1. Introduction',
+      html: '<p>Perovskite solar cells have emerged as promising candidates for next-generation photovoltaics, with certified efficiencies now exceeding <span class="m-chip" data-tex="25\\%"></span> while retaining solution-processable manufacturing.</p><ul><li>Bandgap tunability from 1.2 to 1.6 eV enables tandem integration.</li><li>Grain-boundary passivation suppresses nonradiative recombination pathways.</li></ul><div class="eq-block" contenteditable="false" tabindex="0" role="button" title="点击编辑公式" aria-label="编号公式，点击编辑"><div class="eq-render" data-tex="\\eta = \\frac{P_{\\mathrm{max}}}{P_{\\mathrm{in}}}" data-display="1"></div><span class="eq-idx">(1)</span></div><p>The planar p-i-n device architecture used in this study is illustrated below.</p><div class="fig-block" contenteditable="false"><div class="fig-svg-wrap">' + FIG_SVG + '</div><div class="fig-caption"><strong>Fig. 1.</strong> Schematic of the planar p-i-n perovskite solar cell stack.</div></div>'
+    },
+    {
+      title: '2. Device Physics',
+      html: '<p>Charge carrier dynamics were probed using time-resolved photoluminescence. The effective carrier lifetime <span class="m-chip" data-tex="\\tau"></span> increased from 0.8 μs to 2.4 μs after surface passivation.</p><ol><li>Excitation at 450 nm with 50 μJ/cm² fluence.</li><li>Recombination modeled by bimolecular kinetics.</li></ol>'
+    },
+    {
+      title: '3. Results and Discussion',
+      html: '<p>Devices with optimized passivation exhibit an open-circuit voltage <span class="m-chip" data-tex="V_{\\mathrm{oc}}"></span> of 1.18 V and a fill factor above 82%.</p><table class="tbl-3line"><thead><tr><th>Sample</th><th>J<sub>sc</sub> (mA cm⁻²)</th><th>PCE (%)</th></tr></thead><tbody><tr><td>Control</td><td>24.1</td><td>22.8</td></tr><tr><td>Passivated</td><td>25.3</td><td>25.1</td></tr></tbody></table><p>Unencapsulated devices retained 95% of their initial efficiency after continuous operation.</p>'
+    }
+  ];
+
+  const ABSTRACT = 'Here we report a surface passivation strategy that suppresses nonradiative recombination at perovskite grain boundaries. The resulting devices deliver power conversion efficiencies exceeding 24% while maintaining 95% of initial performance after continuous operation.';
+  const state = {
+    secIndex: 0,
+    sections: INITIAL_SECTIONS.map(s => Object.assign({}, s)),
+    zoom: 1,
+    mode: 'wyz',
+    lastDeleted: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const editor = $('rich-editor'), srcEd = $('src-editor'), titleInp = $('ed-title');
+  const mode = () => state.mode;
+
+  function hydrateMath(root) {
+    root.querySelectorAll('[data-tex]').forEach(el => {
+      if (el.dataset.rendered === el.dataset.tex) return;
+      try { el.innerHTML = texHtml(el.dataset.tex, el.dataset.display === '1', false); } catch (e) { el.textContent = el.dataset.tex; }
+      el.dataset.rendered = el.dataset.tex;
+      if (el.classList.contains('m-chip')) el.setAttribute('contenteditable', 'false');
+    });
+  }
+
+  function renumberEditorEqs() {
+    editor.querySelectorAll('.eq-block').forEach((b, i) => {
+      const idx = b.querySelector('.eq-idx');
+      if (idx) idx.textContent = '(' + (i + 1) + ')';
+    });
+  }
+
+  function updateWords() {
+    const txt = mode() === 'src' ? srcEd.value : editor.textContent;
+    const w = txt.trim().split(/\s+/).filter(Boolean).length;
+    $('foot-words').textContent = '本节 ' + w + ' 词';
+  }
+
+  function makeEqBlock(tex) {
+    return '<div class="eq-block" contenteditable="false" tabindex="0" role="button" title="点击编辑公式" aria-label="编号公式，点击编辑"><div class="eq-render" data-tex="' + tex.replace(/"/g, '&quot;') + '" data-display="1"></div><span class="eq-idx">(1)</span></div>';
+  }
+
+  // Serialize rich DOM to LaTeX (figures, equations, tables round-trip cleanly)
+  function domToLatex(root) {
+    let out = [];
+    function inline(node) {
+      if (node.nodeType === 3) return node.nodeValue.replace(/\u00a0/g, ' ');
+      if (node.nodeType !== 1) return '';
+      const el = node;
+      if (el.dataset && el.dataset.tex && !el.classList.contains('eq-render')) return '$' + el.dataset.tex + '$';
+      if (el.tagName === 'BR') return '\n';
+      const inner = Array.from(el.childNodes).map(inline).join('');
+      if (el.tagName === 'STRONG' || el.tagName === 'B') return '\\textbf{' + inner + '}';
+      if (el.tagName === 'EM' || el.tagName === 'I') return '\\textit{' + inner + '}';
+      if (el.tagName === 'U') return '\\underline{' + inner + '}';
+      return inner;
+    }
+    Array.from(root.childNodes).forEach(ch => {
+      if (ch.nodeType !== 1) {
+        if (ch.nodeType === 3 && ch.nodeValue.trim()) out.push(ch.nodeValue.trim());
+        return;
+      }
+      if (ch.tagName === 'UL' || ch.tagName === 'OL') {
+        const env = ch.tagName === 'UL' ? 'itemize' : 'enumerate';
+        const items = Array.from(ch.querySelectorAll(':scope > li')).map(li => '\\item ' + inline(li).trim());
+        if (items.length) out.push('\\begin{' + env + '}\n' + items.join('\n') + '\n\\end{' + env + '}');
+      } else if (ch.classList.contains('eq-block')) {
+        const r = ch.querySelector('.eq-render');
+        out.push('\\begin{equation}\n' + (r ? r.dataset.tex : '') + '\n\\end{equation}');
+      } else if (ch.classList.contains('fig-block')) {
+        const cap = (ch.querySelector('.fig-caption') ? ch.querySelector('.fig-caption').textContent : '').replace(/^Fig\.\s*\d+\.\s*/, '').trim();
+        out.push('\\begin{figure}[htbp]\n\\caption{' + cap + '}\n\\end{figure}');
+      } else if (ch.tagName === 'TABLE') {
+        const rows = Array.from(ch.querySelectorAll('tr')).map(tr => Array.from(tr.children).map(c => c.textContent.trim()).join(' & ') + ' \\\\');
+        const cols = ch.querySelector('tr') ? ch.querySelector('tr').children.length : 3;
+        out.push('\\begin{tabular}{' + 'c'.repeat(cols) + '}\n\\toprule\n' + rows.join('\n') + '\n\\bottomrule\n\\end{tabular}');
+      } else if (ch.tagName === 'P') {
+        const t = inline(ch).trim();
+        if (t) out.push(t);
+      } else {
+        const t = inline(ch).trim();
+        if (t) out.push(t);
+      }
+    });
+    return out.join('\n\n');
+  }
+
+  function stripTags(s) {
+    const d = document.createElement('div');
+    d.innerHTML = s;
+    return d.textContent.trim();
+  }
+
+  function latexToHtml(src) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function inl(s) {
+      let t = esc(s);
+      t = t.replace(/\$([^$]+)\$/g, (_, m) => '<span class="m-chip" data-tex="' + m.replace(/"/g, '&quot;') + '"></span>');
+      t = t.replace(/\\textbf\{([^}]*)\}/g, '<strong>$1</strong>').replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>').replace(/\\underline\{([^}]*)\}/g, '<u>$1</u>');
+      return t;
+    }
+    return src.split(/\n\s*\n/).map(raw => {
+      const block = raw.trim();
+      if (!block) return '';
+      const liEnv = /^\\begin\{(itemize|enumerate)\}([\s\S]*)\\end\{\1\}$/.exec(block);
+      if (liEnv) {
+        const env = liEnv[1] === 'itemize' ? 'ul' : 'ol';
+        const lis = liEnv[2].split(/\\item\b/).slice(1).map(x => x.trim()).filter(Boolean).map(x => '<li>' + inl(x) + '</li>').join('');
+        return '<' + env + '>' + lis + '</' + env + '>';
+      }
+      const fig = /^\\begin\{figure\}(?:\[[^\]]*\])?([\s\S]*)\\end\{figure\}$/.exec(block);
+      if (fig) {
+        const cm = /\\caption\{([^}]*)\}/.exec(fig[1]);
+        const cap = cm ? cm[1] : 'Schematic of device stack.';
+        return '<div class="fig-block" contenteditable="false"><div class="fig-svg-wrap">' + FIG_SVG + '</div><div class="fig-caption"><strong>Fig. 1.</strong> ' + inl(cap) + '</div></div>';
+      }
+      const tab = /^\\begin\{tabular\}\{[^}]*\}([\s\S]*)\\end\{tabular\}$/.exec(block);
+      if (tab) {
+        const rows = tab[1].replace(/\\(toprule|midrule|bottomrule|hline)/g, '').split(/\\\\/).map(r => r.trim()).filter(Boolean);
+        const htmlRows = rows.map((r, ri) => {
+          const tag = ri === 0 ? 'th' : 'td';
+          return '<tr>' + r.split('&').map(c => '<' + tag + '>' + inl(c.trim()) + '</' + tag + '>').join('') + '</tr>';
+        });
+        return '<table class="tbl-3line"><thead>' + htmlRows[0] + '</thead><tbody>' + htmlRows.slice(1).join('') + '</tbody></table>';
+      }
+      const eq = /^\\begin\{equation\}([\s\S]*)\\end\{equation\}$/.exec(block);
+      if (eq) return makeEqBlock(eq[1].trim());
+      return '<p>' + inl(block).replace(/\n/g, '<br>') + '</p>';
+    }).filter(Boolean).join('');
+  }
+
+  function currentHtml() {
+    return mode() === 'src' ? latexToHtml(srcEd.value) : editor.innerHTML;
+  }
+
+  function commitCurrentSection() {
+    const s = state.sections[state.secIndex];
+    if (!s) return;
+    s.html = currentHtml();
+  }
+
+  function renderPaper() {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = currentHtml();
+    tmp.querySelectorAll('.m-chip').forEach(el => {
+      if (!el.innerHTML.trim()) el.innerHTML = texHtml(el.dataset.tex, false, false);
+      el.removeAttribute('contenteditable');
+    });
+    tmp.querySelectorAll('.eq-block').forEach(b => {
+      const r = b.querySelector('.eq-render');
+      const tex = r ? r.dataset.tex : '';
+      const pv = document.createElement('div');
+      pv.className = 'eq-preview';
+      pv.innerHTML = '<div class="eq-render" data-tex="' + tex.replace(/"/g, '&quot;') + '" data-display="1"></div>';
+      b.replaceWith(pv);
+    });
+    $('paper').innerHTML =
+      '<h1>Surface Passivation for High-Efficiency Perovskite Solar Cells</h1>' +
+      '<div class="authors">First Author, Second Author, Corresponding Author</div>' +
+      '<div class="abs-title">ABSTRACT</div><div class="abstract-txt">' + ABSTRACT + '</div>' +
+      '<hr class="hr" /><h2>' + titleInp.value.replace(/</g, '&lt;') + '</h2>' + tmp.innerHTML;
+    let eqNum = 0;
+    $('paper').querySelectorAll('.eq-preview').forEach(pv => {
+      eqNum++;
+      const n = document.createElement('span');
+      n.className = 'eq-num';
+      n.textContent = '(' + eqNum + ')';
+      pv.appendChild(n);
+    });
+    hydrateMath($('paper'));
+  }
+
+  function loadSection(i) {
+    state.secIndex = i;
+    const s = state.sections[i];
+    titleInp.value = s.title;
+    if (state.mode === 'src') {
+      srcEd.value = domToLatexHtml(s.html);
+    } else {
+      editor.innerHTML = s.html;
+      hydrateMath(editor);
+      renumberEditorEqs();
+    }
+    renderSecList();
+    renderPaper();
+    updateWords();
+  }
+
+  function domToLatexHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return domToLatex(tmp);
+  }
+
+  function renderSecList() {
+    $('sec-list').innerHTML = state.sections.map((s, i) =>
+      '<div class="sec-row"><button type="button" class="sec-btn' + (i === state.secIndex ? ' active' : '') + '" data-sec-i="' + i + '"' +
+      (i === state.secIndex ? ' aria-current="true"' : '') + '>' + s.title.replace(/</g, '&lt;') + '</button>' +
+      (state.sections.length > 1 ? '<button type="button" class="sec-del" data-del-i="' + i + '" title="删除此章节" aria-label="删除章节 ' + s.title.replace(/"/g, '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
+      '</div>'
+    ).join('');
+  }
+
+  let undoTimer = null;
+  function hideUndo() { $('undo-bar').classList.remove('show'); state.lastDeleted = null; clearTimeout(undoTimer); }
+
+  $('sec-list').addEventListener('click', (e) => {
+    const del = e.target.closest('[data-del-i]');
+    if (del) {
+      if (state.sections.length <= 1) return;
+      commitCurrentSection();
+      const di = Number(del.dataset.delI);
+      const removed = state.sections.splice(di, 1)[0];
+      state.lastDeleted = { item: removed, index: di };
+      $('undo-text').textContent = '已删除「' + removed.title.replace(/^\d+\.\s*/, '') + '」';
+      $('undo-bar').classList.add('show');
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(hideUndo, 7000);
+      const nextIdx = Math.min(state.secIndex > di ? state.secIndex - 1 : state.secIndex, state.sections.length - 1);
+      loadSection(Math.max(0, nextIdx));
+      return;
+    }
+    const b = e.target.closest('[data-sec-i]');
+    if (b) {
+      const target = Number(b.dataset.secI);
+      if (target === state.secIndex) return;
+      commitCurrentSection();
+      loadSection(target);
+    }
+  });
+
+  $('btn-undo').addEventListener('click', () => {
+    if (!state.lastDeleted) return;
+    const { item, index } = state.lastDeleted;
+    commitCurrentSection();
+    state.sections.splice(index, 0, item);
+    hideUndo();
+    loadSection(index);
+  });
+
+  $('btn-add-sec').addEventListener('click', () => {
+    commitCurrentSection();
+    const n = state.sections.length + 1;
+    state.sections.push({ title: n + '. Untitled Section', html: '<p></p>' });
+    loadSection(state.sections.length - 1);
+    titleInp.focus();
+    titleInp.select();
+  });
+
+  editor.addEventListener('input', () => { state.sections[state.secIndex].html = editor.innerHTML; renumberEditorEqs(); renderPaper(); updateWords(); });
+  srcEd.addEventListener('input', () => { renderPaper(); updateWords(); });
+  titleInp.addEventListener('input', () => { state.sections[state.secIndex].title = titleInp.value; renderSecList(); renderPaper(); });
+
+  // Mode switch with full state commit
+  function setMode(m) {
+    if (m === state.mode) return;
+    commitCurrentSection();
+    state.mode = m;
+    const s = state.sections[state.secIndex];
+    if (m === 'src') {
+      srcEd.value = domToLatexHtml(s.html);
+      editor.style.display = 'none'; srcEd.style.display = 'block';
+      $('seg-source').classList.add('active'); $('seg-wysiwyg').classList.remove('active');
+      $('seg-source').setAttribute('aria-pressed', 'true'); $('seg-wysiwyg').setAttribute('aria-pressed', 'false');
+    } else {
+      editor.innerHTML = latexToHtml(srcEd.value);
+      hydrateMath(editor);
+      renumberEditorEqs();
+      editor.style.display = 'block'; srcEd.style.display = 'none';
+      s.html = editor.innerHTML;
+      $('seg-wysiwyg').classList.add('active'); $('seg-source').classList.remove('active');
+      $('seg-wysiwyg').setAttribute('aria-pressed', 'true'); $('seg-source').setAttribute('aria-pressed', 'false');
+    }
+    renderPaper();
+    updateWords();
+  }
+  $('seg-wysiwyg').addEventListener('click', () => setMode('wyz'));
+  $('seg-source').addEventListener('click', () => setMode('src'));
+
+  // Toolbar
+  function syncToolbarState() {
+    document.querySelectorAll('[data-cmd]').forEach(b => {
+      let on = false;
+      try { on = document.queryCommandState(b.dataset.cmd); } catch (e) {}
+      b.classList.toggle('on', !!on);
+    });
+  }
+  document.addEventListener('selectionchange', () => { if (document.activeElement === editor) syncToolbarState(); });
+
+  document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => {
+    editor.focus(); document.execCommand(b.dataset.cmd); commitCurrentSection(); renderPaper(); syncToolbarState();
+  }));
+
+  const TABLE_HTML = '<table class="tbl-3line"><thead><tr><th>Sample</th><th>Jsc (mA cm⁻²)</th><th>PCE (%)</th></tr></thead><tbody><tr><td>Control</td><td>24.1</td><td>22.8</td></tr><tr><td>Passivated</td><td>25.3</td><td>25.1</td></tr></tbody></table><p><br></p>';
+
+  document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
+    const act = b.dataset.action;
+    if (mode() === 'src') {
+      const snip = act === 'cite' ? ' [1]' : act === 'ref' ? ' Fig. 1' : act === 'insert-ul' ? '\n\n\\begin{itemize}\n\\item \n\\end{itemize}\n\n' : act === 'insert-ol' ? '\n\n\\begin{enumerate}\n\\item \n\\end{enumerate}\n\n' : '';
+      if (snip) { srcEd.value += snip; renderPaper(); updateWords(); return; }
+      if (act === 'insert-table') {
+        srcEd.value += '\n\n\\begin{tabular}{ccc}\n\\toprule\nSample & Jsc & PCE \\\\\n\\midrule\nControl & 24.1 & 22.8 \\\\\nPassivated & 25.3 & 25.1 \\\\\n\\bottomrule\n\\end{tabular}\n\n';
+        renderPaper(); updateWords();
+      }
+      return;
+    }
+    editor.focus();
+    if (act === 'insert-ul') document.execCommand('insertUnorderedList');
+    else if (act === 'insert-ol') document.execCommand('insertOrderedList');
+    else if (act === 'cite') document.execCommand('insertText', false, '[1]');
+    else if (act === 'ref') document.execCommand('insertText', false, 'Fig. 1');
+    else if (act === 'insert-table') document.execCommand('insertHTML', false, TABLE_HTML);
+    commitCurrentSection();
+    renderPaper(); updateWords();
+  }));
+
+  // Formula modal: insert display block, or edit equation block / inline math in place
+  const fb = $('formula-backdrop');
+  let editingEl = null;
+
+  function openFormula(target) {
+    editingEl = target || null;
+    let tex = '\\frac{P_{\\mathrm{max}}}{P_{\\mathrm{in}}}';
+    if (editingEl) {
+      const r = editingEl.classList.contains('eq-block') ? editingEl.querySelector('.eq-render') : editingEl;
+      tex = r ? r.dataset.tex : tex;
+    }
+    $('formula-title').textContent = editingEl ? '编辑公式' : '插入公式';
+    $('formula-ok').textContent = editingEl ? '保存修改' : '插入公式';
+    $('formula-input').value = tex;
+    $('formula-presets').querySelectorAll('.preset-chip').forEach(c => c.classList.toggle('sel', c.dataset.preset === tex));
+    clearFormulaError();
+    fb.classList.add('open');
+    updateFormulaPv();
+    setTimeout(() => { $('formula-input').focus(); $('formula-input').select(); }, 30);
+  }
+  function closeFormula() { fb.classList.remove('open'); editingEl = null; clearFormulaError(); }
+  function clearFormulaError() { $('formula-err').classList.remove('show'); $('formula-err').textContent = ''; }
+
+  function updateFormulaPv(checkEmpty) {
+    const tex = $('formula-input').value.trim();
+    const pv = $('formula-pv');
+    if (!tex) {
+      pv.innerHTML = '<span class="pv-hint">公式预览</span>';
+      if (checkEmpty) {
+        $('formula-err').textContent = '公式内容不能为空。请输入 LaTeX 公式，或点击「取消」。';
+        $('formula-err').classList.add('show');
+      }
+      return !checkEmpty;
+    }
+    try {
+      const disp = editingEl ? editingEl.classList.contains('eq-block') : true;
+      pv.innerHTML = texHtml(tex, disp, true);
+      clearFormulaError();
+      return true;
+    } catch (err) {
+      pv.innerHTML = '<span class="pv-hint">暂时无法渲染该公式</span>';
+      $('formula-err').textContent = '公式语法有误：请检查花括号 { } 是否配对、命令拼写是否正确。原稿内容不会被修改。';
+      $('formula-err').classList.add('show');
+      return false;
+    }
+  }
+
+  document.querySelectorAll('[data-open-formula]').forEach(b => b.addEventListener('click', () => openFormula(null)));
+  $('formula-input').addEventListener('input', () => { updateFormulaPv(false); });
+  $('formula-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('formula-ok').click(); } });
+  $('formula-presets').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-preset]');
+    if (!b) return;
+    $('formula-input').value = b.dataset.preset;
+    $('formula-presets').querySelectorAll('.preset-chip').forEach(c => c.classList.toggle('sel', c === b));
+    updateFormulaPv(true);
+  });
+  $('formula-cancel').addEventListener('click', closeFormula);
+  fb.addEventListener('click', (e) => { if (e.target === fb) closeFormula(); });
+
+  $('formula-ok').addEventListener('click', () => {
+    if (!updateFormulaPv(true)) { $('formula-input').focus(); return; }
+    const v = $('formula-input').value.trim();
+    if (editingEl && editingEl.parentNode) {
+      if (editingEl.classList.contains('eq-block')) {
+        const r = editingEl.querySelector('.eq-render');
+        r.dataset.tex = v; r.dataset.rendered = '';
+        hydrateMath(editingEl);
+      } else {
+        editingEl.dataset.tex = v; editingEl.dataset.rendered = '';
+        hydrateMath(editingEl);
+      }
+      commitCurrentSection();
+      renderPaper(); updateWords();
+    } else if (mode() === 'src') {
+      const ins = '\n\\begin{equation}\n' + v + '\n\\end{equation}\n';
+      const pos = srcEd.selectionStart || srcEd.value.length;
+      srcEd.value = srcEd.value.slice(0, pos) + ins + srcEd.value.slice(pos);
+      renderPaper(); updateWords();
+    } else {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = makeEqBlock(v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'));
+      const block = tmp.firstElementChild;
+      hydrateMath(block);
+      editor.appendChild(block);
+      renumberEditorEqs();
+      block.scrollIntoView({ block: 'nearest' });
+      commitCurrentSection();
+      renderPaper(); updateWords();
+    }
+    closeFormula();
+  });
+
+  editor.addEventListener('click', (e) => {
+    const eq = e.target.closest('.eq-block');
+    if (eq) { openFormula(eq); return; }
+    const mc = e.target.closest('.m-chip');
+    if (mc) openFormula(mc);
+  });
+  editor.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const eq = e.target.closest && e.target.closest('.eq-block');
+    if (eq && e.target === eq) { e.preventDefault(); openFormula(eq); }
+  });
+
+  // Theme toggle
+  $('theme-toggle').addEventListener('click', () => {
+    const dark = document.body.classList.toggle('apple-dark');
+    $('theme-svg').innerHTML = dark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  });
+
+  // Zoom
+  function applyZoom() {
+    $('paper').style.zoom = state.zoom;
+    $('zoom-label').textContent = Math.round(state.zoom * 100) + '%';
+  }
+  $('zoom-in').addEventListener('click', () => { state.zoom = Math.min(1.4, +(state.zoom + 0.1).toFixed(2)); applyZoom(); });
+  $('zoom-out').addEventListener('click', () => { state.zoom = Math.max(0.7, +(state.zoom - 0.1).toFixed(2)); applyZoom(); });
+
+  // Focus mode
+  function setFocusMode(on) {
+    document.body.classList.toggle('focus-mode', on);
+    $('btn-focus').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('focus-label').textContent = on ? '退出专注' : '专注写作';
+  }
+  $('btn-focus').addEventListener('click', () => setFocusMode(!document.body.classList.contains('focus-mode')));
+  $('btn-export').addEventListener('click', () => window.print());
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (fb.classList.contains('open')) { closeFormula(); return; }
+    if (document.body.classList.contains('focus-mode')) setFocusMode(false);
+  });
+
+  const pstyle = document.createElement('style');
+  pstyle.textContent = '@media print { .global-nav,.sub-nav,.left-pane,.center-pane,.rp-float-bar,.sheet-backdrop { display:none !important; } body, .workspace, .right-pane { background:#fff !important; height:auto; overflow:visible; display:block; } .paper-scroll { padding:0; } .paper { box-shadow:none !important; zoom:1 !important; width:100% !important; } }';
+  document.head.appendChild(pstyle);
+
+  hydrateMath(document);
+  loadSection(0);
+})();
+</script>
+</body>
+</html>

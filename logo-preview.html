@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LaTeX Paper Live · 金渐层品牌 Logo</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 40px 48px; -webkit-font-smoothing: antialiased; }
+  .board { max-width: 1220px; margin: 0 auto; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #0066cc; text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.6px; margin-bottom: 8px; }
+  .sub { font-size: 14px; color: #57575c; margin-bottom: 26px; }
+  .card { background: #ffffff; border-radius: 18px; border: 1px solid #e6e6ea; padding: 28px 32px; margin-bottom: 22px; }
+  .card h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 6px; }
+  .card .desc { font-size: 13.5px; color: #57575c; margin-bottom: 20px; line-height: 1.55; }
+  .hero-row { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
+  .light-box { background: #fafafc; border: 1px solid #ececf0; border-radius: 14px; min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
+  .dark-stack { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .mock-bar { height: 48px; border-radius: 10px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #f5f5f7; font-size: 13px; font-weight: 600; letter-spacing: -0.1px; }
+  .mock-bar img { display: block; }
+  .mock-bar .tag { margin-left: auto; font-size: 11px; font-weight: 500; opacity: 0.62; }
+  .variants { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .variant { background: #fafafc; border: 1px solid #ececf0; border-radius: 14px; padding: 24px; }
+  .variant.rec { background: #ffffff; border: 1.5px solid #0066cc; }
+  .variant .tag { display: inline-block; font-size: 11.5px; color: #0066cc; font-weight: 600; margin-bottom: 10px; }
+  .variant .tag.neutral { color: #57575c; }
+  .variant .big { height: 156px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: #ffffff; border-radius: 12px; border: 1px solid #f0f0f2; }
+  .variant h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 6px; }
+  .variant p { font-size: 13px; line-height: 1.55; color: #57575c; margin-bottom: 12px; min-height: 60px; }
+  .mini-row { display: flex; align-items: center; gap: 12px; border-top: 1px solid #ececf0; padding-top: 12px; font-size: 12px; color: #57575c; }
+  .sizes-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .size-panel { border-radius: 14px; padding: 24px 28px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .size-panel.light { background: #fafafc; border: 1px solid #ececf0; }
+  .size-panel.dark { background: #141413; }
+  .size-item { text-align: center; }
+  .size-item img { display: block; margin: 0 auto 10px; }
+  .size-item span { font-size: 12px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+  .size-panel.dark .size-item span { color: #a1a1a6; }
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; font-size: 13px; line-height: 1.55; color: #3d3d3a; }
+  .principles b { display: block; color: #1d1d1f; margin-bottom: 5px; font-size: 14px; }
+  .dl { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .dl a { font-size: 12.5px; color: #0066cc; text-decoration: none; border: 1px solid #d6e6fa; background: #f7fbff; padding: 6px 12px; border-radius: 8px; }
+  .dl a:hover { background: #eaf4ff; }
+  .legacy-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: center; }
+  .legacy-item { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #57575c; }
+  .mono-tile { width: 56px; height: 56px; border-radius: 10px; background: #f5f5f7; display: flex; align-items: center; justify-content: center; }
+  .mono-tile.dark { background: #1d1d1f; }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="eyebrow">LaTeX Paper Live · Brand Identity</div>
+    <h1>金渐层陪伴版 Logo</h1>
+    <div class="sub">以他家金渐层的神态特征为原型重新绘制的卡通形象：大绿眼黑眼线、金棕额毛、粉鼻头、奶白嘴套，收进暖奶油方章。</div>
+
+    <div class="card">
+      <h2>标准组合与五主题顶栏实贴</h2>
+      <div class="desc">横版字标用于启动页与文档封面；30px 顶栏图标已同步写入主编辑器 <code>index.html</code> 与 <code>themes-preview.html</code>。</div>
+      <div class="hero-row">
+        <div class="light-box">
+          <img src="assets/brand/logo-lockup.svg" width="360" alt="横版标准组合" />
+          <div style="font-size:12px;color:#6e6e73;">暖金毛色 × 深炭字标 × 暖奶油底 <code>#FFF8EC</code></div>
+        </div>
+        <div class="dark-stack">
+          <div class="mock-bar" style="background:#1d1d1f;"><img src="assets/brand/logo.svg" width="30" height="30" alt="" />LaTeX Paper Live<span class="tag">苹果 · 石墨</span></div>
+          <div class="mock-bar" style="background:#0d1b2e;"><img src="assets/brand/logo.svg" width="30" height="30" alt="" />LaTeX Paper Live<span class="tag">深海黑蓝</span></div>
+          <div class="mock-bar" style="background:#21174d;"><img src="assets/brand/logo.svg" width="30" height="30" alt="" />LaTeX Paper Live<span class="tag">暮光紫</span></div>
+          <div class="mock-bar" style="background:#26151c;"><img src="assets/brand/logo.svg" width="30" height="30" alt="" />LaTeX Paper Live<span class="tag">玫瑰暗粉</span></div>
+          <div class="mock-bar" style="background:#221b12;"><img src="assets/brand/logo.svg" width="30" height="30" alt="" />LaTeX Paper Live<span class="tag">琥珀暖黑</span></div>
+        </div>
+      </div>
+      <div class="dl">
+        <a href="assets/brand/logo.svg" download>主图标 SVG</a>
+        <a href="assets/brand/logo-lockup.svg" download>横版组合 SVG</a>
+        <a href="assets/brand/logo-lockup.png" download>横版组合 PNG</a>
+        <a href="assets/brand/logo-1024.png" download>1024 PNG</a>
+        <a href="assets/brand/logo-512.png" download>512 PNG</a>
+        <a href="assets/brand/logo-64.png" download>64 PNG</a>
+        <a href="assets/brand/logo-32.png" download>32 PNG</a>
+        <a href="assets/brand/favicon.svg" download>favicon.svg</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>三种形态，各管各的场景</h2>
+      <div class="desc">三种形态均由同一张定制卡通插画生成，不直接贴原照片；方形徽章、圆形头像与透明底插画各管各的场景。</div>
+      <div class="variants">
+        <div class="variant rec">
+          <div class="tag">主推 · 已接入编辑器</div>
+          <div class="big"><img src="assets/brand/logo.svg" width="136" height="136" alt="主推方章" /></div>
+          <h3>纯卡通奶油方章</h3>
+          <p>去掉多余叠加色块，让卡通猫头自己成为标志；暖奶油底把白胡须和金色毛发衬托得很干净。</p>
+          <div class="mini-row"><img src="assets/brand/logo-24.png" width="24" height="24" alt="" /><img src="assets/brand/logo-16.png" width="16" height="16" alt="" /><span>16px 仍是清晰的奶油块与双瞳</span></div>
+        </div>
+        <div class="variant">
+          <div class="tag neutral">社交 / 通讯头像</div>
+          <div class="big"><img src="assets/brand/logo-avatar-circle.png" width="136" height="136" alt="圆章头像" /></div>
+          <h3>圆章勋章头像</h3>
+          <p>奶油底圆章配白边细金环，卡通圆脸与耳朵完整收进圆框，适合微信、QQ、GitHub 头像。</p>
+          <div class="mini-row"><span>1024 × 1024 透明底 PNG，可直接上传</span></div>
+        </div>
+        <div class="variant">
+          <div class="tag neutral">自由叠放素材</div>
+          <div class="big" style="background: repeating-conic-gradient(#f2f2f4 0% 25%, #ffffff 0% 50%) 50% / 20px 20px;"><img src="assets/brand/cat-head-cartoon.png" width="128" height="128" alt="透明底卡通猫头" /></div>
+          <h3>透明底纯卡通猫头</h3>
+          <p>不带方形底框的纯插画 PNG，直接叠在 PPT、海报、网站空状态页或水印上都合适。</p>
+          <div class="mini-row"><span>1024 × 1024 透明底 PNG</span></div>
+        </div>
+      </div>
+      <div class="dl">
+        <a href="assets/brand/logo-avatar-circle.png" download>圆章头像 1024 PNG</a>
+        <a href="assets/brand/logo-avatar-square.png" download>奶油方章 1024 PNG</a>
+        <a href="assets/brand/cat-head-cartoon.png" download>透明底卡通猫头 PNG</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1:1 原始像素清晰度（非放大插值）</h2>
+      <div class="desc">以下图标按实际像素渲染，检验 favicon 与工具栏最小尺寸下的可辨识度。</div>
+      <div class="sizes-wrap">
+        <div class="size-panel light">
+          <div class="size-item"><img src="assets/brand/logo-128.png" width="128" height="128" alt="128px" /><span>128 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-64.png" width="64" height="64" alt="64px" /><span>64 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-32.png" width="32" height="32" alt="32px" /><span>32 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-24.png" width="24" height="24" alt="24px" /><span>24 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-16.png" width="16" height="16" alt="16px" /><span>16 px</span></div>
+        </div>
+        <div class="size-panel dark">
+          <div class="size-item"><img src="assets/brand/logo-128.png" width="128" height="128" alt="128px" /><span>128 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-64.png" width="64" height="64" alt="64px" /><span>64 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-32.png" width="32" height="32" alt="32px" /><span>32 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-24.png" width="24" height="24" alt="24px" /><span>24 px</span></div>
+          <div class="size-item"><img src="assets/brand/logo-16.png" width="16" height="16" alt="16px" /><span>16 px</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>设计原则与印刷备选</h2>
+      <div class="desc">遵循界面克制原则：卡通猫头作为唯一插画焦点，界面其余部分保持克制；正文与 PDF 字体仍严格跟随期刊模板，不受品牌改动影响。</div>
+      <div class="principles">
+        <div><b>提炼特征而非贴原图</b>保留原猫大绿眼黑眼线、粉色小鼻、金棕额毛与奶白嘴套，卡通比例放大双眼与圆脸。</div>
+        <div><b>奶油底衬托白胡须</b>白胡须直接放透明底容易发虚，<code>#FFF8EC</code> 暖奶油底让胡须与毛色边缘都干净分明。</div>
+        <div><b>靠块面而非碎毛丝取胜</b>缩小后靠奶油方章与绿色双瞳两大块面识别，16px 依旧利落。</div>
+        <div><b>资源自包含</b>SVG 内嵌高清图像数据，HTML 内联 data URI，离线双击或任意静态服务器都能直接显示。</div>
+      </div>
+      <div class="legacy-row" style="margin-top:22px;padding-top:18px;border-top:1px solid #ececf0;">
+        <div class="legacy-item"><div class="mono-tile"><img src="assets/brand/logo-accent-blue.svg" width="40" height="40" alt="蓝上标变体备份" /></div><span>带蓝点变体存档（<code>logo-accent-blue.svg</code>）</span>
+        </div>
+        <div class="legacy-item"><div class="mono-tile"><img src="assets/brand/logo-t-mark.svg" width="40" height="40" alt="旧版 T 标备份" /></div><span>旧版 T 标存档（<code>logo-t-mark.svg</code>）</span></div>
+        <div class="legacy-item"><div class="mono-tile"><img src="assets/brand/logo-mono.svg" width="36" height="36" alt="单色黑" /></div><span>单色印刷备选（<code>logo-mono.svg</code>）</span></div>
+        <div class="legacy-item"><div class="mono-tile dark"><img src="assets/brand/logo-mono-white.svg" width="36" height="36" alt="单色白" /></div><span>反白单色备选（<code>logo-mono-white.svg</code>）</span></div>
+      </div>
+      <div class="dl">
+        <a href="assets/brand/logo-mono.svg" download>单色黑 SVG</a>
+        <a href="assets/brand/logo-mono-white.svg" download>单色白 SVG</a>
+        <a href="assets/brand/logo-accent-blue.svg" download>带蓝点变体 SVG</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
