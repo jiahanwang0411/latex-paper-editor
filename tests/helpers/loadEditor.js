@@ -57,6 +57,7 @@ async function loadEditor(opts = {}) {
     pretendToBeVisual: true,
     beforeParse(window) {
       window.localStorage.setItem('selected_template', templateId);
+      if (opts.lang) window.localStorage.setItem('lp_ui_lang', opts.lang);
       if (opts.paperData) {
         window.localStorage.setItem('solar_energy_paper_v5', JSON.stringify(opts.paperData));
       }

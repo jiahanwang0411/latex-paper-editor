@@ -38,7 +38,7 @@ On macOS / Linux, or when running from a source checkout, run `node scripts/loca
 - **Local compile & submission ZIP**: runs `pdflatex + bibtex` locally to produce a PDF with preview and error line numbers. Exports a complete submission ZIP containing `main.tex`, figures, `references.bib`, and a self-check list.
 - **Code-free writing tools**: visual paragraph and figure/table editing, a visual equation builder (including chemical formulas), paste/drag-and-drop images, booktabs table grid editing with Excel paste support, and a distraction-free full-page writing view.
 - **Journal metadata panels**: dedicated forms for author affiliations and corresponding-author marks, Highlights, CRediT author contributions, declarations of interest, and acknowledgements.
-- **UI appearance**: five themes (Light Blue, Deep Ocean Dark, Violet, Rose Pink, Warm Amber). Built-in step-by-step guides are available under top bar **More → New Features & Guide**.
+- **UI appearance & language**: five themes (Light Blue, Deep Ocean Dark, Violet, Rose Pink, Warm Amber), with built-in guides under top bar **More → New Features & Guide**. Click the **中 / EN** switch in the top bar to toggle interface language (currently covers the welcome gate, top bar & menus, left icon rail, and template chooser modal; other panels remain in Chinese for now). Choice is remembered in `localStorage`, and you can open `index.html?lang=en` directly in English.
 
 ## Which Export Should I Use?
 

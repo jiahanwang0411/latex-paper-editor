@@ -1766,6 +1766,10 @@ body.dark-shell .wyz-card-tag.table-tag { color: #c4b5fd; background: rgba(124,5
         <div class="menu-pop" id="ui-theme-menu" role="menu" aria-label="界面外观主题" style="width:322px"></div>
       </div>
 
+      <button class="btn lang-switch-btn" id="btn-ui-lang" type="button" title="界面语言 Language：中文 / English" aria-label="Switch interface language">
+        <span class="lang-opt is-on" data-lang-opt="zh">中</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span>
+      </button>
+
       <div class="dropdown" id="more-dropdown">
         <button class="btn" id="btn-more" type="button" style="width:32px;padding:0" title="更多选项" aria-label="更多选项菜单"><svg class="ic"><use href="#i-more"/></svg></button>
         <div class="menu-pop" id="more-menu">
@@ -14557,7 +14561,191 @@ body.dark-shell .fp-drop-mini { color: #8ec5ff !important; background: rgba(108,
 .wyz-card-tag.table-tag { color: #5b21b6; background: rgba(124,58,237,.12); }
 body.dark-shell .wyz-card-tag { color: #93c5fd; background: rgba(59,130,246,.20); }
 body.dark-shell .wyz-card-tag.table-tag { color: #c4b5fd; background: rgba(124,58,237,.24); }
+
+/* UI language switch (phase 1: topbar, rail, template modal) */
+.lang-switch-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; font-size: 12px; white-space: nowrap; }
+.lang-switch-btn .lang-opt { color: var(--text-3, #64748b); font-weight: 600; }
+.lang-switch-btn .lang-opt.is-on { color: var(--accent, #2563eb); font-weight: 700; }
+.lang-switch-btn .lang-sep { color: var(--text-3, #94a3b8); font-size: 11px; }
+body[data-ui-lang="en"] .rail-lbl { font-size: 9px !important; letter-spacing: -0.2px !important; }
+#tpl-modal .tpl-dialog-foot { gap: 12px; flex-wrap: wrap; }
+#tpl-modal .tpl-dialog-foot > span { flex: 1 1 auto; min-width: 0; }
 </style>
+
+<script>
+/* ═══ UI Language Switch (Phase 1: Topbar, Rail, Template Modal) ═══ */
+(function () {
+  var STORAGE_KEY = 'lp_ui_lang';
+  var ZH_TO_EN = {"概要": "Meta", "正文": "Text", "图片": "Figs", "表格": "Tables", "亮点": "Highlights", "声明": "Statements", "主题": "Theme", "模板": "Templates", "导出 LaTeX": "Export LaTeX", "隐藏预览": "Hide Preview", "显示预览": "Show Preview", "浅蓝": "Light Blue", "苹果 · 清透浅蓝": "Apple · Crisp Blue", "深海 · 黑蓝夜航": "Deep Sea · Midnight", "紫罗兰 · 优雅薰衣草": "Violet · Lavender", "玫瑰粉 · 柔粉墨色": "Rose Pink · Soft Ink", "暖阳 · 琥珀暖橙": "Amber · Warm Orange", "清爽白灰外壳配 Action Blue，默认推荐": "Crisp light shell with Action Blue (default)", "午夜蓝黑暗色外壳配亮蓝主按钮": "Midnight dark shell with bright blue accents", "深紫罗兰顶栏配薰衣草紫强调色": "Deep violet bar with lavender accents", "樱花粉预览底配墨黑胶囊与玫瑰强调": "Soft rose tint with dark pills and rose accents", "咖啡墨色顶栏配暖米白与琥珀橙": "Coffee-toned bar with warm cream and amber", "界面换肤不影响期刊正文字体与 PDF 排版": "UI themes never change journal fonts or PDF layout", "快切 ·": "Quick key ·", "菜单打开时按": "In menu press", "切换期刊模板…": "Switch Journal Template…", "折叠左侧编辑栏": "Collapse Left Panel", "展开左侧编辑栏": "Expand Left Panel", "全宽编辑（隐藏预览）": "Full-Width Editing (Hide Preview)", "恢复右侧实时预览": "Restore Right Live Preview", "重置两侧宽度为默认": "Reset Split Widths", "AI 初稿导入…": "Import AI Draft…", "开启 AI Agent 协作模式": "Enable AI Agent Mode", "关闭 AI Agent 协作模式": "Disable AI Agent Mode", "新功能与使用指南": "New Features & Guide", "键盘快捷键速查": "Keyboard Shortcuts", "金渐层陪伴小卡": "Cat Companion Card", "Reset 重置为空白模板": "Reset to Blank Template", "选择期刊模板": "Choose Journal Template", "切换模板只更新排版风格与章节编号规则，完整保留当前论文内容与数据。": "Switching styles only changes layout and numbering rules. All paper content and data are preserved.", "自定义": "Custom", "当前使用": "Current", "编号章节": "Numbered", "无编号章节": "Unnumbered", "上传自定义 LaTeX 模板": "Upload Custom LaTeX Template", "上传 / 管理自定义模板": "Upload / Manage Custom Templates", "支持官网模板 .zip 整包或 .cls/.sty 文件，自动识别类名与排版结构": "Supports publisher .zip packages or .cls/.sty files with automatic layout detection", "封面图片版权归各出版社所有，仅用于模板样式识别 · 更多出版社可按配置扩展": "Journal covers belong to their publishers, shown only to identify styles", "取消": "Cancel", "确认": "Confirm", "选择 ·": "Select ·"};
+  var ATTR_ZH_TO_EN = {"AI 初稿导入（Markdown / JSON）": "Import AI draft (Markdown / JSON)", "Export PDF 导出 PDF": "Export PDF via browser print", "关闭": "Close", "切换期刊模板": "Switch journal template", "切换深色或浅色主题": "Toggle dark or light shell", "切换界面外观主题（正文与预览字体始终跟随期刊模板）": "Switch UI theme (manuscript fonts always follow journal style)", "导入项目备份 JSON": "Import project backup JSON", "导出项目备份 JSON": "Export project backup JSON", "左侧导航：三线表": "Sidebar: Booktabs tables", "左侧导航：图片库": "Sidebar: Figure library", "左侧导航：声明与致谢": "Sidebar: Declarations and acknowledgements", "左侧导航：投稿亮点 Highlights": "Sidebar: Highlights", "左侧导航：概要（标题、作者、摘要）": "Sidebar: Metadata (title, authors, abstract)", "左侧导航：正文（章节编辑）": "Sidebar: Manuscript sections", "打开期刊模板库": "Open journal template library", "更多选项菜单": "More options menu", "界面外观主题": "UI appearance theme", "选择期刊模板": "Choose journal template", "隐藏 PDF 预览，全宽专注编辑（快捷键 Alt+P）": "Hide preview and edit full width (Alt+P)", "显示 PDF 预览，恢复双栏并排编辑（快捷键 Alt+P）": "Show preview and restore side-by-side view (Alt+P)", "Meta · 标题作者摘要": "Meta · Title, authors, abstract", "Sections · 章节正文": "Sections · Manuscript body", "Figures · 图片库": "Figures · Figure library", "Tables · 三线表": "Tables · Booktabs tables", "Highlights · 投稿亮点": "Highlights · Key findings", "Back · 声明与致谢": "Back · Declarations & acknowledgements", "切换深色 / 浅色外壳": "Switch dark / light shell", "期刊模板库": "Journal template library", "AI 初稿一键导入（支持 Markdown / JSON）": "Import an AI draft in one click (Markdown / JSON)", "导出项目备份 JSON（仅供本编辑器 Import 恢复，非投稿 LaTeX 源码）": "Export project backup JSON (for restoring via Import, not LaTeX source)", "点击切换期刊模板": "Click to switch journal template"};
+  Object.assign(ZH_TO_EN, {"从初稿到可投稿 PDF，和金渐层一起把论文改好。": "From draft to submission-ready PDF — polish your paper with our cat.", "先挑一套喜欢的界面风格（进入后随时可换，论文排版不变）": "Pick an interface style (switch anytime — paper layout never changes)", "进入编辑器": "Enter Editor", "点击按钮、空白处或按 Enter 直接进入": "Click the button, background, or press Enter to continue", "黑蓝": "Dark Blue", "紫罗兰": "Violet", "玫瑰粉": "Rose Pink", "暖橙": "Amber"});
+  var EN_TO_ZH = {};
+  Object.keys(ZH_TO_EN).forEach(function (k) { EN_TO_ZH[ZH_TO_EN[k]] = k; });
+  Object.assign(ATTR_ZH_TO_EN, {"LaTeX Paper Live 欢迎门厅": "LaTeX Paper Live welcome", "预选界面主题": "Choose preview UI theme"});
+  var ATTR_EN_TO_ZH = {};
+  Object.keys(ATTR_ZH_TO_EN).forEach(function (k) { ATTR_EN_TO_ZH[ATTR_ZH_TO_EN[k]] = k; });
+
+  var ROOT_SELECTORS = ['.app-topbar', '.rail', '#tpl-modal', '#entry-gate'];
+  var currentLang = 'zh';
+  var applying = false;
+  var observer = null;
+  var rootsCache = [];
+  var scheduled = false;
+
+  function readStorage() {
+    try { return window.localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+  }
+  function writeStorage(v) {
+    try { window.localStorage.setItem(STORAGE_KEY, v); } catch (_) {}
+  }
+
+  function scopedRoots() {
+    rootsCache = [];
+    ROOT_SELECTORS.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) { rootsCache.push(el); });
+    });
+    return rootsCache;
+  }
+
+  function isSkippedNode(node) {
+    var el = node.parentElement || (node.nodeType === 1 ? node : null);
+    while (el) {
+      if (el.hasAttribute('data-no-i18n') || el.id === 'tpl-pill-label') return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function mapTextNode(node, dict) {
+    var val = node.nodeValue;
+    if (!val || isSkippedNode(node)) return;
+    var m = val.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    var core = m[2];
+    if (!core) return;
+    if (Object.prototype.hasOwnProperty.call(dict, core)) {
+      var next = m[1] + dict[core] + m[3];
+      if (node.nodeValue !== next) node.nodeValue = next;
+    }
+  }
+
+  function translateContainer(root, isEn) {
+    var textDict = isEn ? ZH_TO_EN : EN_TO_ZH;
+    var attrDict = isEn ? ATTR_ZH_TO_EN : ATTR_EN_TO_ZH;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) mapTextNode(n, textDict);
+    var els = root.querySelectorAll('*');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.id === 'tpl-pill-label' || el.hasAttribute('data-no-i18n')) continue;
+      for (var j = 0; j < 3; j++) {
+        var attr = j === 0 ? 'title' : (j === 1 ? 'aria-label' : 'data-tip');
+        var v = el.getAttribute(attr);
+        if (!v) continue;
+        if (Object.prototype.hasOwnProperty.call(attrDict, v)) {
+          var nv = attrDict[v];
+          if (nv !== v) el.setAttribute(attr, nv);
+        }
+      }
+    }
+  }
+
+  function syncToggleUi() {
+    document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'zh-CN');
+    document.body.setAttribute('data-ui-lang', currentLang);
+    document.querySelectorAll('#btn-ui-lang .lang-opt').forEach(function (el) {
+      el.classList.toggle('is-on', el.getAttribute('data-lang-opt') === currentLang);
+    });
+    var btn = document.getElementById('btn-ui-lang');
+    if (btn) {
+      var title = currentLang === 'en' ? 'Interface language: English (click for 中文)' : '界面语言：中文（点击切换 English）';
+      btn.setAttribute('title', title);
+    }
+  }
+
+  function applyAll() {
+    applying = true;
+    if (observer) observer.disconnect();
+    try {
+      var roots = scopedRoots();
+      for (var i = 0; i < roots.length; i++) translateContainer(roots[i], currentLang === 'en');
+      syncToggleUi();
+    } finally {
+      applying = false;
+      observeRoots();
+    }
+  }
+
+  function observeRoots() {
+    if (!observer) return;
+    observer.disconnect();
+    var roots = scopedRoots();
+    for (var i = 0; i < roots.length; i++) {
+      observer.observe(roots[i], { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'data-tip'] });
+    }
+  }
+
+  function scheduleApply() {
+    if (scheduled || currentLang !== 'en') return;
+    scheduled = true;
+    setTimeout(function () {
+      scheduled = false;
+      applyAll();
+    }, 0);
+  }
+
+  function setUiLang(lang, opts) {
+    var next = lang === 'en' ? 'en' : 'zh';
+    currentLang = next;
+    if (!opts || !opts.silentStorage) writeStorage(next);
+    applyAll();
+    try {
+      window.dispatchEvent(new CustomEvent('uieditor:langchange', { detail: { lang: currentLang } }));
+    } catch (_) {}
+  }
+
+  // Initial language: URL ?lang=en|zh overrides saved preference; default zh
+  var initLang = 'zh';
+  try {
+    var q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'zh') initLang = q;
+    else if (readStorage() === 'en') initLang = 'en';
+  } catch (_) { if (readStorage() === 'en') initLang = 'en'; }
+  currentLang = initLang;
+
+  if (window.MutationObserver) {
+    observer = new MutationObserver(function () {
+      if (applying) return;
+      scheduleApply();
+    });
+  }
+
+  function bindToggle() {
+    var btn = document.getElementById('btn-ui-lang');
+    if (btn && !btn.__i18nBound) {
+      btn.__i18nBound = true;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setUiLang(currentLang === 'zh' ? 'en' : 'zh');
+      });
+    }
+    applyAll();
+  }
+
+  window.__i18n = {
+    get: function () { return currentLang; },
+    set: function (l) { setUiLang(l); },
+    toggle: function () { setUiLang(currentLang === 'zh' ? 'en' : 'zh'); },
+    apply: applyAll
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindToggle);
+  } else {
+    setTimeout(bindToggle, 0);
+  }
+})();
+</script>
 
 </body>
 </html>
