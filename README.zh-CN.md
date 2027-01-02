@@ -5,7 +5,7 @@
 
 浏览器里的论文排版与投稿编辑器：所见即所得，可调用本机 LaTeX 环境编译 PDF，无需 Overleaf。
 
-[English](README.md) · [在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.1](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（MP4）](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [版本记录](CHANGELOG.md)
+[English](README.md) · [在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.2](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（MP4）](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [版本记录](CHANGELOG.md)
 
 <p align="center">
   <img src="assets/demo-preview.gif" alt="LaTeX Paper Live Editor 界面演示" width="720">
@@ -19,7 +19,7 @@
 
 前置环境：Windows 推荐本机安装 [Node.js LTS](https://nodejs.org/) 与 [MiKTeX](https://miktex.org/download)（安装时开启自动安装缺失宏包）；也支持 TeX Live，需 `pdflatex` 和 `bibtex` 可用。
 
-1. 从 [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) 下载 `LaTeX-Paper-Live-Editor-v2.0.1.zip` 并完整解压。
+1. 从 [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) 下载 `LaTeX-Paper-Live-Editor-v2.0.2.zip` 并完整解压。
 2. 双击 `启动本地编译.bat`，浏览器会自动打开本地页面（默认 `http://127.0.0.1:7865/`）。
 3. 点顶栏「导出 LaTeX」→「本机一键编译 PDF」，即可在弹窗中预览并下载 LaTeX 真编译 PDF。
 
@@ -27,7 +27,7 @@ Mac / Linux 用户或源码目录用户可在项目根目录运行 `node scripts
 
 ### 方式二：纯网页写作（无需 Node 或 TeX 环境）
 
-- 下载 Release 中的单文件 `LaTeX-Paper-Live-Editor-v2.0.1.html`，或克隆仓库后直接双击 `index.html`，用 Edge / Chrome 打开即可。
+- 下载 Release 中的单文件 `LaTeX-Paper-Live-Editor-v2.0.2.html`，或克隆仓库后直接双击 `index.html`，用 Edge / Chrome 打开即可。
 - 打开后点 `Export PDF` 可在系统打印对话框选择「另存为 PDF」导出浏览器打印稿，正式投稿建议仍使用本机 LaTeX 真编译 PDF。
 - 公式渲染使用在线 KaTeX，打开页面时请保持联网。
 

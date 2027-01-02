@@ -5,7 +5,7 @@
 
 A browser-based WYSIWYG LaTeX paper editor. Write like Word — no LaTeX code required — preview in journal layouts, compile real PDFs locally on your machine, and export submission-ready LaTeX ZIPs. Free and open source (MIT), no Overleaf required.
 
-[Live Demo](https://jiahanwang0411.github.io/latex-paper-editor/) · [Download v2.0.1](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [Demo Video (MP4)](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [Changelog](CHANGELOG.md) · [简体中文](README.zh-CN.md)
+[Live Demo](https://jiahanwang0411.github.io/latex-paper-editor/) · [Download v2.0.2](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [Demo Video (MP4)](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [Changelog](CHANGELOG.md) · [简体中文](README.zh-CN.md)
 
 <p align="center">
   <img src="assets/demo-preview.gif" alt="LaTeX Paper Live Editor demo" width="720">
@@ -19,7 +19,7 @@ A browser-based WYSIWYG LaTeX paper editor. Write like Word — no LaTeX code re
 
 Prerequisites: on Windows, install [Node.js LTS](https://nodejs.org/) and [MiKTeX](https://miktex.org/download) (enable automatic installation of missing packages during setup); TeX Live is also supported. Make sure `pdflatex` and `bibtex` are available on your PATH.
 
-1. Download `LaTeX-Paper-Live-Editor-v2.0.1.zip` from [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) and extract it completely.
+1. Download `LaTeX-Paper-Live-Editor-v2.0.2.zip` from [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) and extract it completely.
 2. On Windows, double-click `启动本地编译.bat` (Start Local Compile). Your browser opens automatically at `http://127.0.0.1:7865/`.
 3. Click **导出 LaTeX** (Export LaTeX) in the top bar → **本机一键编译 PDF** (Local one-click PDF compile) to preview and download a real LaTeX-compiled PDF.
 
@@ -27,7 +27,7 @@ On macOS / Linux, or when running from a source checkout, run `node scripts/loca
 
 ### Option 2: Browser-only writing (no Node.js or TeX required)
 
-- Download the single-file `LaTeX-Paper-Live-Editor-v2.0.1.html` from Releases, or clone this repo and open `index.html` directly in Edge or Chrome.
+- Download the single-file `LaTeX-Paper-Live-Editor-v2.0.2.html` from Releases, or clone this repo and open `index.html` directly in Edge or Chrome.
 - Click `Export PDF` to export via your browser's print dialog ("Save as PDF"). For formal journal submission, use the real LaTeX-compiled PDF instead.
 - In-page math preview uses KaTeX from a CDN, so keep an internet connection when opening the page.
 
