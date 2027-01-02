@@ -3,106 +3,97 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/jiahanwang0411/latex-paper-editor)](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest)
 
-浏览器里的论文排版与投稿编辑器：所见即所得，可调用本机 LaTeX 环境编译 PDF，无需 Overleaf。
+A browser-based WYSIWYG LaTeX paper editor. Write like Word — no LaTeX code required — preview in journal layouts, compile real PDFs locally on your machine, and export submission-ready LaTeX ZIPs. Free and open source (MIT), no Overleaf required.
 
-[在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.0](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（MP4）](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [版本记录](CHANGELOG.md)
+[Live Demo](https://jiahanwang0411.github.io/latex-paper-editor/) · [Download v2.0.0](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [Demo Video (MP4)](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [Changelog](CHANGELOG.md) · [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src="assets/demo-preview.gif" alt="LaTeX Paper Live Editor 界面演示" width="720">
+  <img src="assets/demo-preview.gif" alt="LaTeX Paper Live Editor demo" width="720">
 </p>
 
-> 在线体验运行在纯网页环境，适合免安装写作与预览；「本机一键编译 PDF」需要下载发布包并启动本地服务。
+> The live web demo runs entirely in your browser and is ideal for writing and previewing without any setup. **Local one-click PDF compilation** requires downloading the release ZIP, starting the bundled local server, and having a TeX distribution installed on your computer.
 
-## 快速开始
+## Quick Start
 
-### 方式一：本机一键编译（推荐，完整投稿流程）
+### Option 1: Local compilation (recommended, full submission workflow)
 
-前置环境：Windows 推荐本机安装 [Node.js LTS](https://nodejs.org/) 与 [MiKTeX](https://miktex.org/download)（安装时开启自动安装缺失宏包）；也支持 TeX Live，需 `pdflatex` 和 `bibtex` 可用。
+Prerequisites: on Windows, install [Node.js LTS](https://nodejs.org/) and [MiKTeX](https://miktex.org/download) (enable automatic installation of missing packages during setup); TeX Live is also supported. Make sure `pdflatex` and `bibtex` are available on your PATH.
 
-1. 从 [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) 下载 `LaTeX-Paper-Live-Editor-v2.0.0.zip` 并完整解压。
-2. 双击 `启动本地编译.bat`，浏览器会自动打开本地页面（默认 `http://127.0.0.1:7865/`）。
-3. 点顶栏「导出 LaTeX」→「本机一键编译 PDF」，即可在弹窗中预览并下载 LaTeX 真编译 PDF。
+1. Download `LaTeX-Paper-Live-Editor-v2.0.0.zip` from [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) and extract it completely.
+2. On Windows, double-click `启动本地编译.bat` (Start Local Compile). Your browser opens automatically at `http://127.0.0.1:7865/`.
+3. Click **导出 LaTeX** (Export LaTeX) in the top bar → **本机一键编译 PDF** (Local one-click PDF compile) to preview and download a real LaTeX-compiled PDF.
 
-Mac / Linux 用户或源码目录用户可在项目根目录运行 `node scripts/local_compile_server.js`（或 `npm run serve`）。若已安装 TeXstudio，编译弹窗内可点「用 TeXstudio 打开」继续修改源码。
+On macOS / Linux, or when running from a source checkout, run `node scripts/local_compile_server.js` (or `npm run serve`) in the project root. If TeXstudio is installed, you can also open the generated sources directly from the compile dialog.
 
-### 方式二：纯网页写作（无需 Node 或 TeX 环境）
+### Option 2: Browser-only writing (no Node.js or TeX required)
 
-- 下载 Release 中的单文件 `LaTeX-Paper-Live-Editor-v2.0.0.html`，或克隆仓库后直接双击 `index.html`，用 Edge / Chrome 打开即可。
-- 打开后点 `Export PDF` 可在系统打印对话框选择「另存为 PDF」导出浏览器打印稿，正式投稿建议仍使用本机 LaTeX 真编译 PDF。
-- 公式渲染使用在线 KaTeX，打开页面时请保持联网。
+- Download the single-file `LaTeX-Paper-Live-Editor-v2.0.0.html` from Releases, or clone this repo and open `index.html` directly in Edge or Chrome.
+- Click `Export PDF` to export via your browser's print dialog ("Save as PDF"). For formal journal submission, use the real LaTeX-compiled PDF instead.
+- In-page math preview uses KaTeX from a CDN, so keep an internet connection when opening the page.
 
-## 核心功能
+## Core Features
 
-- **双栏实时预览**：左侧编辑、右侧分页预览，支持图文模式与 LaTeX 源码模式切换，界面换肤不影响期刊字体。
-- **期刊模板**：内置 Elsevier、Wiley、ACS 共 12 种样式；支持上传任意期刊官网模板包（`.zip` 或 `.cls/.sty/.bst` 文件）并分享备份。
-- **本机编译与投稿 ZIP**：本地运行 `pdflatex + bibtex` 生成 PDF 并提供预览与报错行号；导出含 `main.tex`、图片、`references.bib` 和自检清单的投稿包。
-- **写作工具**：图文模式免写代码、可视化公式工坊（支持化学式）、图片粘贴/拖入、三线表网格编辑与 Excel 粘贴、放大写作稿纸视图。
-- **期刊信息项**：作者单位与通讯标记、Highlights、CRediT、利益声明、致谢等均有独立编辑面板。
-- **界面外观**：浅蓝、深海黑蓝、紫罗兰、玫瑰粉、暖橙五套主题；顶栏「更多 → 新功能与使用指南」内置分步说明与功能直达入口。
+- **Two-pane live preview**: edit on the left and see paginated output on the right. Switch between visual (rich-text) mode and LaTeX source mode; UI themes never change journal fonts.
+- **Journal templates**: 12 built-in styles for Elsevier, Wiley, and ACS. Upload template packages from any journal website (`.zip` or `.cls/.sty/.bst` files) and export them for backup or sharing.
+- **Local compile & submission ZIP**: runs `pdflatex + bibtex` locally to produce a PDF with preview and error line numbers. Exports a complete submission ZIP containing `main.tex`, figures, `references.bib`, and a self-check list.
+- **Code-free writing tools**: visual paragraph and figure/table editing, a visual equation builder (including chemical formulas), paste/drag-and-drop images, booktabs table grid editing with Excel paste support, and a distraction-free full-page writing view.
+- **Journal metadata panels**: dedicated forms for author affiliations and corresponding-author marks, Highlights, CRediT author contributions, declarations of interest, and acknowledgements.
+- **UI appearance**: five themes (Light Blue, Deep Ocean Dark, Violet, Rose Pink, Warm Amber). Built-in step-by-step guides are available under top bar **More → New Features & Guide**.
 
-## 导出文件怎么选
+## Which Export Should I Use?
 
-| 入口 | 产物 | 适用场景 |
+| Entry point | Output | Best for |
 | --- | --- | --- |
-| 「导出 LaTeX」→「本机一键编译 PDF」 | LaTeX 真编译 PDF | 正式投稿、核对最终排版 |
-| 「导出 LaTeX」→「下载 LaTeX 投稿包 (.zip)」 | 完整 LaTeX 源码 ZIP | 期刊系统要求上传源码、在 TeXstudio 中修改 |
-| 顶栏 `Export PDF` | 浏览器打印稿 PDF | 快速预览和日常分享 |
-| 顶栏 `Export` / `Import` | 项目备份 JSON | 换电脑、跨浏览器迁移项目数据 |
+| **导出 LaTeX** → **本机一键编译 PDF** | Real LaTeX-compiled PDF | Formal submission and checking final typesetting |
+| **导出 LaTeX** → **下载 LaTeX 投稿包 (.zip)** | Complete LaTeX source ZIP | Journals requiring source upload, or further editing in TeXstudio |
+| Top bar `Export PDF` | Browser print PDF | Quick sharing and everyday previews |
+| Top bar `Export` / `Import` | Project backup JSON | Moving projects between computers or browsers |
 
-项目内容会自动保存在当前浏览器的 `localStorage` 中。直接双击 HTML（`file://`）和本地服务地址（`http://127.0.0.1`）的存档互不相同；切换入口或清理浏览器数据前，请先点 `Export` 备份，再到新入口 `Import` 恢复。
+Your work is saved automatically to the current browser's `localStorage`. Data saved when opening the HTML file directly (`file://`) is separate from data saved under the local server address (`http://127.0.0.1`). Before switching entry points or clearing browser data, click `Export` to back up and use `Import` to restore in the new entry point.
 
-## AI 协作
+## AI Collaboration
 
-### 对话式 AI 写初稿：Markdown / JSON 一键导入
+### Turn a conversational AI draft into a paper: Markdown / JSON one-click import
 
-适合让 ChatGPT、DeepSeek、Kimi、Claude 等对话模型先出文字稿：
+Best for drafts written first in ChatGPT, DeepSeek, Kimi, or similar chat models:
 
-1. 让 AI 按 `# 论文标题`、`## Abstract`、`## 1. 章节名`、`## References` 结构输出 Markdown（也可生成包含 `title`、`abstract`、`sections` 字段的 JSON）。
-2. 在编辑器顶栏「更多 → AI 初稿导入…」中粘贴全文，查看解析预览后点「确认导入到编辑器」。
-3. 导入会自动识别标题、作者单位、摘要、关键词和文献列表，并将正文 `[1]` 数字引用转为 `\cite`；点「撤销上次导入」可完整回退。
-4. 局部修改可在左侧选中章节后，用下方的「快速录入本节 LaTeX 正文」文本框直接填写或粘贴 LaTeX。
+1. Ask the AI for Markdown structured with `# Title`, `## Abstract`, `## 1. Section Name`, `## References` (or JSON with `title`, `abstract`, and `sections` fields).
+2. In the editor, open top bar **更多 → AI 初稿导入…** (More → Import AI Draft), paste the full text, review the parse preview, and click confirm.
+3. The importer detects title, authors, affiliations, abstract, keywords, and references, converts inline `[1]` numeric citations to `\cite`, and supports one-click undo.
+4. For small local edits, select a section on the left and paste text or LaTeX into the quick-entry box below it.
 
-> AI 生成的文献条目、邮箱和基金信息请人工核对后再投稿。Markdown 中的网络图片链接不会自动生成图片，请在「图片」面板上传本地图片。
+> Always verify AI-generated references, emails, and grant numbers before submitting. Remote image URLs in Markdown are not imported automatically; upload local image files via the Figures panel.
 
-### AI Agent 直接操作网页：`?agent=1` 模式
+### Let an AI Agent operate the editor directly: `?agent=1` mode
 
-适合能通过鼠标键盘操作网页的 Computer Use 或浏览器自动化 Agent：
+Built for Computer Use agents or browser-automation agents that can operate a webpage with mouse and keyboard:
 
-1. 用 `启动本地编译.bat` 启动本地服务，在 Agent 浏览器中打开 `http://127.0.0.1:7865/?agent=1`（若端口顺延，以启动窗口显示的地址为准）。
-2. 该模式自动跳过进门页与庆祝弹窗，关闭公式自动弹窗与括号自动补对；底部常驻状态条保留最近操作结果与编译状态。
-3. 点状态条「复制操作指南」可将完整操作说明交给 Agent 模型；遇到弹窗遮挡时点「收起弹窗」即可回到主界面。
+1. Start the local server and open `http://127.0.0.1:7865/?agent=1` in the agent's browser (check the startup window for the actual port if it rolls over).
+2. This mode skips the welcome screen and celebration popups, disables automatic equation dialogs and bracket auto-pairing, and keeps a persistent status bar at the bottom with recent action results and compile status.
+3. Click **复制操作指南** (Copy agent guide) on the status bar to give the model complete operating instructions; click **收起弹窗** (Dismiss popups) if a modal blocks the page.
 
-## 自定义期刊模板
+## Custom Journal Templates
 
-在模板弹窗的「自定义」页签中可上传官网模板整包 `.zip`（无需手动解压）或单个 `.cls/.sty/.bst` 文件，也可套用 `cas-sc`、`IEEEtran`、`svjour3` 等常见预设。确认识别出的类名、参数与文献样式后保存即可用于本机编译和 ZIP 打包；点「备份分享」可导出模板 ZIP 发给他人复用。
+Under the **自定义** (Custom) tab of the template dialog, you can upload a full official template `.zip` archive (no manual extraction needed) or individual `.cls/.sty/.bst` files, or start from presets such as `cas-sc`, `IEEEtran`, and `svjour3`. After confirming the detected class name, options, and bibliography style, save it to use in local compilation and ZIP exports. Use **备份分享** (Backup & Share) to export a template ZIP for others.
 
-## 开发、测试与打包
+## Development, Tests & Packaging
 
-编辑器本体是无构建步骤的单文件 HTML；以下命令仅用于本地开发、测试与发布打包：
+The editor itself is a single HTML file with no build step. The commands below are only needed for development, testing, and release packaging:
 
 ```bash
-npm install          # 安装测试依赖（jsdom、katex、playwright-core），仅开发测试需要
-npm run serve        # 启动本地编译服务（http://127.0.0.1:7865/）
-npm test             # 运行单元与本机 LaTeX 真编译测试
-npm run test:e2e     # 使用本机 Edge / Chrome 运行浏览器端到端测试
-npm run build        # 生成 dist/ 下的发布目录、单文件 HTML 与 ZIP
+npm install          # Install dev/test dependencies (jsdom, katex, playwright-core)
+npm run serve        # Start local compile server (http://127.0.0.1:7865/)
+npm test             # Run unit tests and local LaTeX compilation tests
+npm run test:e2e     # Run browser end-to-end tests with local Edge / Chrome
+npm run build        # Build release folder, single-file HTML, and ZIP into dist/
 ```
 
-快捷键速查可在编辑器内按 `Ctrl+/` 或 `?` 打开（支持搜索与 Mac 键位显示）；`Alt+P` 可隐藏或显示右侧预览。
+Press `Ctrl+/` or `?` in the editor for the searchable keyboard shortcuts cheat sheet (Mac key symbols supported); `Alt+P` toggles the preview pane.
 
-## 版本记录、贡献与许可
+## Changelog, Contributing & License
 
-- 更新记录：[CHANGELOG.md](CHANGELOG.md) 与 [GitHub Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases)
-- 问题反馈与代码贡献：欢迎提交 Issue 或 Pull Request
-- 开源许可：[MIT License](LICENSE)
+- Releases and history: [CHANGELOG.md](CHANGELOG.md) and [GitHub Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases)
+- Bug reports and contributions: Issues and Pull Requests are welcome. New to the project? Look for issues labeled [`good first issue`](https://github.com/jiahanwang0411/latex-paper-editor/issues?q=label%3A%22good+first+issue%22).
+- License: [MIT](LICENSE)
 
-<details>
-<summary>支持作者（支付宝赞赏码）</summary>
-
-如果这个项目对你的投稿有帮助，欢迎点个 Star。也可以扫码请作者喝杯咖啡：
-
-<p align="center">
-  <img src="assets/tips-alipay.jpg" alt="支付宝赞赏码" width="240">
-</p>
-
-</details>
+If this project helps with your paper submission, a GitHub Star helps other researchers discover it.
