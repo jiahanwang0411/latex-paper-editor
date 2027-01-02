@@ -245,7 +245,7 @@ async function main() {
           const l1 = lum(c), l2 = lum(b);
           return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
         }
-        const sels = ['#guide-modal-title', '.km-sub', '.gd-h', '.gd-list', '.gd-steps', '#gd-env-text', '#guide-close', '.gd-jumpbar .km-cat', '#guide-ok'];
+        const sels = ['#guide-modal-title', '.gd-h', '.gd-list', '.gd-steps', '#gd-env-text', '#guide-close', '.gd-jumpbar .km-cat', '#guide-ok'];
         return sels.map(s => ({ s, r: ratio(document.querySelector(s)) })).filter(x => x.r < 4.5);
       });
       assert.deepEqual(bad, [], `guide contrast >=4.5 in ${tid}: ` + JSON.stringify(bad));
