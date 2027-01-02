@@ -234,7 +234,7 @@ async function main() {
 
     // 8. v2.0 visual theme cards, shortcut rhythm, non-hijack of typing digits & toast confirmation
     assert.equal(await page.locator('.brand-ver').textContent(), 'v2.0');
-    assert.equal(await page.evaluate(() => window.__APP_VERSION), '2.0.0');
+    assert.equal(await page.evaluate(() => window.__APP_VERSION), require('../package.json').version);
     await page.click('#btn-ui-theme');
     assert.equal(await page.locator('#ui-theme-menu .tm-mini').count(), 5);
     assert.equal(await page.locator('#ui-theme-menu .tm-foot').count(), 1);

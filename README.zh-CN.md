@@ -5,7 +5,7 @@
 
 浏览器里的论文排版与投稿编辑器：所见即所得，可调用本机 LaTeX 环境编译 PDF，无需 Overleaf。
 
-[English](README.md) · [在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.0](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（MP4）](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [版本记录](CHANGELOG.md)
+[English](README.md) · [在线体验](https://jiahanwang0411.github.io/latex-paper-editor/) · [下载 v2.0.1](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) · [演示视频（MP4）](https://github.com/jiahanwang0411/latex-paper-editor/releases/download/v2.0.0/LaTeX-Paper-Live-Editor-v2.0.0-Demo.mp4) · [版本记录](CHANGELOG.md)
 
 <p align="center">
   <img src="assets/demo-preview.gif" alt="LaTeX Paper Live Editor 界面演示" width="720">
@@ -19,7 +19,7 @@
 
 前置环境：Windows 推荐本机安装 [Node.js LTS](https://nodejs.org/) 与 [MiKTeX](https://miktex.org/download)（安装时开启自动安装缺失宏包）；也支持 TeX Live，需 `pdflatex` 和 `bibtex` 可用。
 
-1. 从 [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) 下载 `LaTeX-Paper-Live-Editor-v2.0.0.zip` 并完整解压。
+1. 从 [Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases/latest) 下载 `LaTeX-Paper-Live-Editor-v2.0.1.zip` 并完整解压。
 2. 双击 `启动本地编译.bat`，浏览器会自动打开本地页面（默认 `http://127.0.0.1:7865/`）。
 3. 点顶栏「导出 LaTeX」→「本机一键编译 PDF」，即可在弹窗中预览并下载 LaTeX 真编译 PDF。
 
@@ -27,7 +27,7 @@ Mac / Linux 用户或源码目录用户可在项目根目录运行 `node scripts
 
 ### 方式二：纯网页写作（无需 Node 或 TeX 环境）
 
-- 下载 Release 中的单文件 `LaTeX-Paper-Live-Editor-v2.0.0.html`，或克隆仓库后直接双击 `index.html`，用 Edge / Chrome 打开即可。
+- 下载 Release 中的单文件 `LaTeX-Paper-Live-Editor-v2.0.1.html`，或克隆仓库后直接双击 `index.html`，用 Edge / Chrome 打开即可。
 - 打开后点 `Export PDF` 可在系统打印对话框选择「另存为 PDF」导出浏览器打印稿，正式投稿建议仍使用本机 LaTeX 真编译 PDF。
 - 公式渲染使用在线 KaTeX，打开页面时请保持联网。
 
@@ -38,7 +38,7 @@ Mac / Linux 用户或源码目录用户可在项目根目录运行 `node scripts
 - **本机编译与投稿 ZIP**：本地运行 `pdflatex + bibtex` 生成 PDF 并提供预览与报错行号；导出含 `main.tex`、图片、`references.bib` 和自检清单的投稿包。
 - **写作工具**：图文模式免写代码、可视化公式工坊（支持化学式）、图片粘贴/拖入、三线表网格编辑与 Excel 粘贴、放大写作稿纸视图。
 - **期刊信息项**：作者单位与通讯标记、Highlights、CRediT、利益声明、致谢等均有独立编辑面板。
-- **界面外观与语言**：浅蓝、深海黑蓝、紫罗兰、玫瑰粉、暖橙五套主题，顶栏「更多 → 新功能与使用指南」内置分步说明；点顶栏 **中 / EN** 可切换界面语言（当前覆盖进门页、顶栏与下拉菜单、左侧图标导航、模板选择弹窗，其余面板暂保留中文），刷新后自动记忆，也可用 `index.html?lang=en` 直接以英文打开。
+- **中英双语界面与五套主题**：点顶栏 **中 / EN** 即可在简体中文与英文之间切换界面，覆盖进门页、顶栏与菜单、左侧全部面板、模板库，以及 AI 初稿导入、导出与本地编译、公式编辑、快捷键与使用指南等主要弹窗（含输入框占位提示）。选择自动记忆，切换绝不改动正文或 LaTeX 源码；也支持网址参数 `?lang=en`（英文）或 `?lang=zh`（中文）指定打开语言。
 
 ## 导出文件怎么选
 

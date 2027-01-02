@@ -2,6 +2,18 @@
 
 本文件记录面向用户的版本变更摘要，按时间倒序排列。详细下载包与发布说明见 [GitHub Releases](https://github.com/jiahanwang0411/latex-paper-editor/releases)。
 
+## [v2.0.1](https://github.com/jiahanwang0411/latex-paper-editor/releases/tag/v2.0.1)
+
+给用户多语言选择的权利：简体中文与英文界面一键切换版本。
+
+### 新增
+
+- 顶栏新增 **中 / EN** 语言开关，默认简体中文，选择自动记忆在 `localStorage`。
+- 支持网址参数 `?lang=en` 直接以英文打开、`?lang=zh` 直接以中文打开（不覆盖本地已保存偏好）。
+- 英文界面覆盖进门欢迎页、顶栏与下拉菜单、左侧全部六个面板、期刊模板库与自定义模板弹窗、AI 初稿导入、导出 LaTeX 与本机编译弹窗、公式编辑器、快捷键速查、使用指南与陪伴小卡等核心区域及输入框占位提示。
+- 语言切换过程零页面刷新，通过受限域的 MutationObserver 实时同步动态文字（如「隐藏/显示预览」互切），双语字典一一对应，切回中文无损还原；正文与 LaTeX 源码不受影响。
+- 新增 `ui_i18n` 单元测试与浏览器端到端语言测试并纳入测试脚本。
+
 ## [v2.0.0](https://github.com/jiahanwang0411/latex-paper-editor/releases/tag/v2.0.0)
 
 本机 LaTeX 编译与投稿闭环版本，首次支持不依赖 Overleaf 的本地完整投稿流程。

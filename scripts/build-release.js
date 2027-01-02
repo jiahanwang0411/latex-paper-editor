@@ -43,7 +43,9 @@ const note = [
   '  · 菜单打开时按数字键 1–5 立即切换主题，↑↓ 键移动选择，Enter 确认。',
   '  · 深海黑蓝为暗色外壳，其余四套为亮色外壳；论文正文输入字体与 PDF 预览始终跟随所选期刊模板，不受换肤影响。',
   '',
-  '四、本版新增（v' + version + '）',
+  '四、核心功能与本次更新（v' + version + '）',
+  '  0. 【v2.0.1 新增】中英双语界面切换：顶栏「中 / EN」按钮一键在简体中文与英文间切换，覆盖进门页、顶栏、左侧全部面板、模板库及主要弹窗与输入框提示；自动记忆偏好，支持网址加 ?lang=en 英文直达，正文与 LaTeX 代码不受任何影响。',
+  '  以下为既有核心功能回顾：',
   '  1. 五主题可视化选择卡 + 顶栏版本标识 + 主题切换平滑过渡与确认提示。',
   '  2. 统一动效与点击渐进节奏：按压缩放反馈、无字重抖动、菜单互斥与键盘导航、减少动态效果适配。',
   '  3. 顶栏「隐藏预览 / 显示预览」一键开关与 Alt+P 快捷键，支持记忆，隐藏预览时仍可正常导出 PDF。',
@@ -56,7 +58,14 @@ const note = [
   '  9. AI Agent / Computer Use 友好模式：用「启动本地编译.bat」启动后在浏览器地址后加 ?agent=1 打开即可自动跳过门厅与庆祝弹窗、屏蔽正文 $ 自动弹公式框与括号自动补对，并在底部显示常驻 AI Agent 状态条（持久保留最近操作与编译状态，带「AI 初稿导入」「LaTeX 编译」「复制操作指南」「收起弹窗」一键按钮）。支持将 AI 生成的 Markdown 或 JSON 全文一次性粘贴导入（自动识别标题、作者单位、摘要、关键词、章节、文献表并映射 [1] 引用为 \\cite，支持撤销上次导入）；左侧大纲下方提供普通文本框「快速录入本节 LaTeX 正文」一键写入，全程鼠标键盘即可闭环写稿与本机真编译。',
   '  10. 新功能与使用指南模块（顶栏「更多 → 新功能与使用指南」）：用简洁文案分「三步上手 / 本机编译与投稿包 / 自定义期刊模板 / AI 初稿与 Agent / 主题与写作」五块讲清用法，顶部胶囊一键跳转；内置本机编译服务与 MiKTeX/TeX Live 实时检测提示，各节配直达按钮一键跳到对应功能弹窗，全程 Esc 关闭归还焦点、Tab 不逃逸、不混入 PDF。本轮另做全界面无障碍精修：侧栏、工具栏与各弹窗存量微标签统一提升至 12px（论文正文与公式排版仍严格跟随期刊模板），五套主题下文字、状态提示与输入框占位符对比度均实测 ≥4.5:1。',
   '',
-  '提示：顶栏「Export PDF」（系统打印选「另存为 PDF」）导出的是浏览器打印稿，供预览参考；正式投稿请用「导出 LaTeX」里的本机真编译 PDF 或投稿 ZIP。'
+  '提示：顶栏「Export PDF」（系统打印选「另存为 PDF」）导出的是浏览器打印稿，供预览参考；正式投稿请用「导出 LaTeX」里的本机真编译 PDF 或投稿 ZIP。',
+  '',
+  '=== Quick Start (English) ===',
+  '1. Prerequisites (for real PDF compilation): Node.js LTS and MiKTeX (enable auto-install of missing packages) or TeX Live.',
+  '2. Keep the extracted folder together. Run the local server: double-click the .bat launcher on Windows, or run: node scripts/local_compile_server.js',
+  '3. Your browser opens http://127.0.0.1:7865/ automatically. Click the 中 / EN button on the top bar (or open ?lang=en) to use the English UI.',
+  '4. Write visually like Word (or paste an AI draft via More -> Import AI Draft), then click Export LaTeX -> Local One-Click Compile PDF to build and download a real LaTeX PDF, or download the submission ZIP.',
+  '5. English online demo: https://jiahanwang0411.github.io/latex-paper-editor/?lang=en'
 ].join('\r\n');
 fs.writeFileSync(path.join(outDir, '使用说明.txt'), note, 'utf8');
 
